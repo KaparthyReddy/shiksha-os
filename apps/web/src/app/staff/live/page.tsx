@@ -6,7 +6,7 @@ import { fmtDateTime } from "@/lib/date";
 import type { BatchRow, LiveClassRow } from "@/lib/types";
 import { createLiveClassAction } from "../live-actions";
 
-export const liveTone = { scheduled: "slate", live: "green", ended: "amber", cancelled: "red" } as const;
+const liveTone = { scheduled: "slate", live: "green", ended: "amber", cancelled: "red" } as const;
 
 export default async function LiveClassesPage() {
   const [classes, batches] = await Promise.all([api<LiveClassRow[]>("/live-classes"), api<BatchRow[]>("/batches")]);
