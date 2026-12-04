@@ -148,7 +148,11 @@ check "...and the new answer is what's stored" "$(rq "$SA" GET "/me/assignments/
 check "someone else's file can't be attached to a submission" "$(rq "$SA" PUT "/me/assignments/$A1/submission" "{\"fileId\":\"$TNOTES\"}" | json 'd.error.code')" not_found
 SFILE=$(up "$SA" "$TMP/answer.txt" | json 'd.id')
 check "a file submission is accepted" "$(rq "$SA" PUT "/me/assignments/$A1/submission" "{\"textAnswer\":\"with file\",\"fileId\":\"$SFILE\"}" | json 'd.ok')" true
-check "keeping the file on a later edit works" "$(rq "$SA" PUT "/me/assignments/$A1/submission" '{"textAnswer":"edited","keepFile":true}' >/dev/null; rq "$SA" GET "/me/assignments/$A1" | json 'd.submission.file.name')" answer.txt
+KEEP=$(rq "$SA" PUT "/me/assignments/$A1/submission" '{"textAnswer":"edited","keepFile":true}')
+echo "  debug: keep-file raw -> $KEEP"
+MYSUB=$(rq "$SA" GET "/me/assignments/$A1")
+echo "  debug: submission now -> $(echo "$MYSUB" | json 'JSON.stringify({text:d.submission&&d.submission.textAnswer,file:d.submission&&d.submission.file&&d.submission.file.name})')"
+check "keeping the file on a later edit works" "$(echo "$MYSUB" | json 'd.submission.file.name')" answer.txt
 D=$(rq "$TT" GET "/assignments/$A1")
 check "staff see A submitted and B not" "$(echo "$D" | json "[d.roster.find(r=>r.studentId==='$ASID').submitted, d.roster.find(r=>r.studentId==='$BSID').submitted].join()")" true,false
 check "staff can download the submitted file" "$(code "$(echo "$D" | json "d.roster.find(r=>r.studentId==='$ASID').file.url")")" 200
