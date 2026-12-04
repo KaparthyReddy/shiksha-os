@@ -267,3 +267,119 @@ export interface MyLiveClass {
   status: LiveStatus;
   attended: boolean;
 }
+
+export type LessonKind = "video" | "document" | "link";
+export interface MyBatch {
+  id: string;
+  name: string;
+  courseName: string;
+}
+export interface LessonItem {
+  id: string;
+  title: string;
+  description: string | null;
+  kind: LessonKind;
+  url: string | null;
+  durationSeconds: number | null;
+  file: { id: string; name: string; size: number; mime: string } | null;
+  progress: { percent: number; completed: boolean } | null;
+}
+export interface BatchContent {
+  batch: { id: string; name: string };
+  chapters: { id: string; title: string; lessons: LessonItem[] }[];
+}
+export interface FileView {
+  id: string;
+  name: string;
+  size: number;
+  mime: string;
+  url: string;
+}
+export interface LessonDetail {
+  id: string;
+  title: string;
+  description: string | null;
+  kind: LessonKind;
+  url: string | null;
+  durationSeconds: number | null;
+  chapterTitle: string;
+  batchId: string;
+  batchName: string;
+  file: FileView | null;
+  progress: { percent: number; completed: boolean; positionSeconds: number } | null;
+}
+export interface LessonProgressRow {
+  studentId: string;
+  name: string;
+  rollNo: string;
+  percent: number;
+  completed: boolean;
+  updatedAt: string | null;
+}
+export interface AssignmentListRow {
+  id: string;
+  title: string;
+  batchId: string;
+  batchName: string;
+  dueAt: string;
+  maxMarks: number;
+  allowLate: boolean;
+  enrolled: number;
+  submitted: number;
+  graded: number;
+}
+export interface AssignmentDetail {
+  id: string;
+  title: string;
+  instructions: string | null;
+  batchId: string;
+  batchName: string;
+  dueAt: string;
+  maxMarks: number;
+  allowLate: boolean;
+  attachment: FileView | null;
+  roster: {
+    studentId: string;
+    name: string;
+    rollNo: string;
+    submitted: boolean;
+    textAnswer: string | null;
+    file: FileView | null;
+    submittedAt: string | null;
+    late: boolean | null;
+    score: number | null;
+    feedback: string | null;
+  }[];
+}
+export type AssignmentState = "graded" | "submitted" | "overdue" | "open";
+export interface MyAssignmentRow {
+  id: string;
+  title: string;
+  batchName: string;
+  dueAt: string;
+  maxMarks: number;
+  allowLate: boolean;
+  state: AssignmentState;
+  score: number | null;
+  late: boolean | null;
+}
+export interface MyAssignmentDetail {
+  id: string;
+  title: string;
+  instructions: string | null;
+  batchName: string;
+  dueAt: string;
+  maxMarks: number;
+  allowLate: boolean;
+  state: AssignmentState;
+  canSubmit: boolean;
+  attachment: FileView | null;
+  submission: {
+    textAnswer: string | null;
+    file: FileView | null;
+    submittedAt: string;
+    late: boolean;
+    score: number | null;
+    feedback: string | null;
+  } | null;
+}

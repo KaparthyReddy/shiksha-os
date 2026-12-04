@@ -14,9 +14,17 @@ const schema = z.object({
   LIVEKIT_URL: z.string().default("ws://localhost:7880"),
   LIVEKIT_API_KEY: z.string().default("devkey"),
   LIVEKIT_API_SECRET: z.string().min(32).default(DEV_LIVEKIT_SECRET),
+  STORAGE_LOCAL_DIR: z.string().default("./storage"),
+  MAX_UPLOAD_MB: z.coerce.number().min(1).max(5000).default(100),
+  PUBLIC_API_URL: z.string().url().optional(),
 });
 
-export const env = schema.parse(process.env);
+const parsed = schema.parse(process.env);
+
+export const env = {
+  ...parsed,
+  PUBLIC_API_URL: parsed.PUBLIC_API_URL ?? `http://localhost:${parsed.API_PORT}`,
+};
 
 if (env.NODE_ENV === "production" && env.LIVEKIT_API_SECRET === DEV_LIVEKIT_SECRET) {
   throw new Error("Set LIVEKIT_API_SECRET to your own value in production.");

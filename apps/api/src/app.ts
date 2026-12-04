@@ -24,6 +24,9 @@ import { receiptRoutes } from "./modules/fees/receipts";
 import { releaseRoutes } from "./modules/exams/release";
 import { liveRoutes } from "./modules/live/routes";
 import { liveWebhookRoutes } from "./modules/live/webhook";
+import { fileRoutes } from "./modules/files/routes";
+import { contentRoutes } from "./modules/content/routes";
+import { assignmentRoutes } from "./modules/assignments/routes";
 
 export async function buildApp() {
   const app = Fastify({
@@ -87,6 +90,9 @@ export async function buildApp() {
   await app.register(releaseRoutes);
   await app.register(liveRoutes);
   await app.register(liveWebhookRoutes);
+  await app.register(fileRoutes);
+  await app.register(contentRoutes);
+  await app.register(assignmentRoutes);
 
   return app;
 }

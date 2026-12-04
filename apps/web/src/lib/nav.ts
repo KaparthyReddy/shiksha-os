@@ -8,20 +8,27 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Import", href: "/admin/import" },
   { label: "Questions", href: "/staff/questions" },
   { label: "Exams", href: "/staff/exams" },
+  { label: "Content", href: "/staff/content" },
+  { label: "Assignments", href: "/staff/assignments" },
   { label: "Fees", href: "/admin/fees" },
   { label: "Attendance", href: "/admin/attendance" },
+  { label: "Live classes", href: "/staff/live" },
 ];
 
 export const TEACHER_NAV: NavItem[] = [
   { label: "Home", href: "/teacher" },
   { label: "Questions", href: "/staff/questions" },
   { label: "Exams", href: "/staff/exams" },
+  { label: "Content", href: "/staff/content" },
+  { label: "Assignments", href: "/staff/assignments" },
   { label: "Attendance", href: "/teacher/attendance" },
   { label: "Live classes", href: "/staff/live" },
 ];
 
 export const STUDENT_NAV: NavItem[] = [
   { label: "Home", href: "/student" },
+  { label: "Learn", href: "/student/content" },
+  { label: "Assignments", href: "/student/assignments" },
   { label: "Attendance", href: "/student/attendance" },
   { label: "Fees", href: "/student/fees" },
   { label: "Live classes", href: "/student/live" },
