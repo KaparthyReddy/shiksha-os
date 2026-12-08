@@ -48,7 +48,7 @@ export async function libraryRoutes(app: FastifyInstance) {
           isbn: books.isbn,
           category: books.category,
           copies: books.copies,
-          available: sql<number>`${books.copies} - (select count(*)::int from ${bookLoans} l where l.book_id = ${books.id} and l.returned_at is null)`,
+          available: sql<number>`${books.copies} - (select count(*)::int from ${bookLoans} l where l.book_id = "books"."id" and l.returned_at is null)`,
         })
         .from(books)
         .where(where)

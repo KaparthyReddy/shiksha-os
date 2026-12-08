@@ -383,3 +383,61 @@ export interface MyAssignmentDetail {
     feedback: string | null;
   } | null;
 }
+
+export interface AnnouncementRow {
+  id: string;
+  title: string;
+  body: string;
+  batchId: string | null;
+  batchName: string | null;
+  authorName: string | null;
+  emailedCount: number;
+  createdAt: string;
+  readCount: number;
+  audienceSize: number;
+}
+export interface MyAnnouncements {
+  unread: number;
+  items: {
+    id: string;
+    title: string;
+    body: string;
+    batchName: string | null;
+    authorName: string | null;
+    createdAt: string;
+    read: boolean;
+  }[];
+}
+export interface BookRow {
+  id: string;
+  title: string;
+  author: string;
+  isbn: string | null;
+  category: string | null;
+  copies: number;
+  available: number;
+}
+export interface LoanRow {
+  id: string;
+  bookTitle: string;
+  studentName: string;
+  rollNo: string;
+  issuedAt: string;
+  dueOn: string;
+  returnedAt: string | null;
+  finePaise: number;
+  fineCollectedAt: string | null;
+  overdue: boolean;
+  accruedFinePaise: number;
+}
+export interface MyLoan {
+  id: string;
+  bookTitle: string;
+  author: string;
+  issuedAt: string;
+  dueOn: string;
+  returnedAt: string | null;
+  overdue: boolean;
+  finePaise: number;
+  fineCollected: boolean;
+}

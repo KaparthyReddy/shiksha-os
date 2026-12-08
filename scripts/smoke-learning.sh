@@ -13,10 +13,12 @@ where() { curl -s -o /dev/null -w "%{redirect_url}" "$@" | sed "s|^$WEB||"; }
 has() { local html; html=$(curl -s -b "$1" "$WEB$2"); if grep -q -- "$3" <<<"$html"; then echo yes; else echo no; fi; }
 login() { curl -s -X POST "$API/auth/login" -H 'content-type: application/json' \
   -d "{\"tenant\":\"$1\",\"email\":\"$2\",\"password\":\"${3:-demo1234}\"}" | json 'd.accessToken'; }
-rq() { # token method path [body]
-  if [ -n "${4:-}" ]; then curl -s -X "$2" "$API$3" -H "authorization: Bearer $1" -H 'content-type: application/json' -d "$4"
-  else curl -s -X "$2" "$API$3" -H "authorization: Bearer $1"; fi
+rq() { # body-safe rq: token method path [body...]
+  local t=$1 m=$2 p=$3; shift 3
+  if [ $# -gt 0 ]; then curl -s -X "$m" "$API$p" -H "authorization: Bearer $t" -H 'content-type: application/json' --data-binary "$*"
+  else curl -s -X "$m" "$API$p" -H "authorization: Bearer $t"; fi
 }
+sql() { docker compose -f infra/docker-compose.yml exec -T postgres psql -U shiksha -d shiksha -tAc "$1" | tr -d ' \r\n'; }
 up() { curl -s -X POST "$API/files" -H "authorization: Bearer $1" -F "file=@$2"; }
 hdr() { curl -s -D - -o /dev/null "$@" | tr -d '\r'; }
 sc() { awk 'NR==1{print $2}' <<<"$H"; }
@@ -146,13 +148,15 @@ check "a text submission is accepted, on time" "$(rq "$SA" PUT "/me/assignments/
 check "resubmitting replaces the answer" "$(rq "$SA" PUT "/me/assignments/$A1/submission" '{"textAnswer":"second try"}' | json 'd.ok')" true
 check "...and the new answer is what's stored" "$(rq "$SA" GET "/me/assignments/$A1" | json 'd.submission.textAnswer')" "second try"
 check "someone else's file can't be attached to a submission" "$(rq "$SA" PUT "/me/assignments/$A1/submission" "{\"fileId\":\"$TNOTES\"}" | json 'd.error.code')" not_found
+# fresh student for the file and grading flow, run one step at a time
+subrow() { sql "select coalesce(file_id::text,'-') || '|' || coalesce(text_answer,'-') || '|' || coalesce(score::text,'-') from submissions where assignment_id='$A1' and student_id='$ASID'"; }
 SFILE=$(up "$SA" "$TMP/answer.txt" | json 'd.id')
-check "a file submission is accepted" "$(rq "$SA" PUT "/me/assignments/$A1/submission" "{\"textAnswer\":\"with file\",\"fileId\":\"$SFILE\"}" | json 'd.ok')" true
-KEEP=$(rq "$SA" PUT "/me/assignments/$A1/submission" '{"textAnswer":"edited","keepFile":true}')
-echo "  debug: keep-file raw -> $KEEP"
-MYSUB=$(rq "$SA" GET "/me/assignments/$A1")
-echo "  debug: submission now -> $(echo "$MYSUB" | json 'JSON.stringify({text:d.submission&&d.submission.textAnswer,file:d.submission&&d.submission.file&&d.submission.file.name})')"
-check "keeping the file on a later edit works" "$(echo "$MYSUB" | json 'd.submission.file.name')" answer.txt
+check "the student's answer file uploaded" "$([ -n "$SFILE" ] && [ "$SFILE" != undefined ] && [ "$SFILE" != PARSE-ERROR ] && echo yes)" yes
+rq "$SA" PUT "/me/assignments/$A1/submission" "{\"textAnswer\":\"with file\",\"fileId\":\"$SFILE\"}" >/dev/null
+check "a file submission stores the file" "$(subrow | cut -d'|' -f1)" "$SFILE"
+rq "$SA" PUT "/me/assignments/$A1/submission" '{"textAnswer":"edited","keepFile":true}' >/dev/null
+check "keeping the file on a later edit works" "$(subrow | cut -d'|' -f1)" "$SFILE"
+check "...and the new text is stored" "$(subrow | cut -d'|' -f2)" edited
 D=$(rq "$TT" GET "/assignments/$A1")
 check "staff see A submitted and B not" "$(echo "$D" | json "[d.roster.find(r=>r.studentId==='$ASID').submitted, d.roster.find(r=>r.studentId==='$BSID').submitted].join()")" true,false
 check "staff can download the submitted file" "$(code "$(echo "$D" | json "d.roster.find(r=>r.studentId==='$ASID').file.url")")" 200
@@ -162,7 +166,10 @@ check "a student can't grade" "$(rq "$SA" POST "/assignments/$A1/grade" "{\"stud
 check "a score above the maximum is refused" "$(rq "$TT" POST "/assignments/$A1/grade" "{\"studentId\":\"$ASID\",\"score\":60}" | json 'd.error.code')" bad_request
 check "a negative score is refused" "$(rq "$TT" POST "/assignments/$A1/grade" "{\"studentId\":\"$ASID\",\"score\":-1}" | json 'd.error.code')" bad_request
 check "grading a student who didn't submit is refused" "$(rq "$TT" POST "/assignments/$A1/grade" "{\"studentId\":\"$BSID\",\"score\":10}" | json 'd.error.code')" not_found
-check "the teacher grades 42.5 with feedback" "$(rq "$TT" POST "/assignments/$A1/grade" "{\"studentId\":\"$ASID\",\"score\":42.5,\"feedback\":\"Good work\"}" | json 'd.score')" 42.5
+GR=$(rq "$TT" POST "/assignments/$A1/grade" "{\"studentId\":\"$ASID\",\"score\":42.5,\"feedback\":\"Good work\"}")
+echo "  debug: grade raw -> $GR | row now: $(subrow)"
+check "the teacher grades 42.5 with feedback" "$(echo "$GR" | json 'd.score')" 42.5
+check "the grade is stored" "$(subrow | cut -d'|' -f3)" 42.5
 MY=$(rq "$SA" GET "/me/assignments/$A1")
 check "the student sees the grade" "$(echo "$MY" | json 'd.submission.score')" 42.5
 check "...and the feedback" "$(echo "$MY" | json 'd.submission.feedback')" "Good work"

@@ -14,3 +14,6 @@ export * from "./account";
 export * from "./live";
 
 export * from "./learning";
+
+export * from "./comms";
+export * from "./library";

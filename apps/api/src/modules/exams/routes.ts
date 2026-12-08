@@ -66,8 +66,8 @@ export async function examRoutes(app: FastifyInstance) {
           startsAt: exams.startsAt,
           endsAt: exams.endsAt,
           createdAt: exams.createdAt,
-          questionCount: sql<number>`(select count(*)::int from ${examQuestions} x where x.exam_id = ${exams.id})`,
-          attempts: sql<number>`(select count(*)::int from ${examSessions} y where y.exam_id = ${exams.id})`,
+          questionCount: sql<number>`(select count(*)::int from ${examQuestions} x where x.exam_id = "exams"."id")`,
+          attempts: sql<number>`(select count(*)::int from ${examSessions} y where y.exam_id = "exams"."id")`,
         })
         .from(exams)
         .where(where)

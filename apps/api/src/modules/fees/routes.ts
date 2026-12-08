@@ -23,7 +23,7 @@ const admin = requireRole("admin");
 const student = requireRole("student");
 
 const paidSql = () =>
-  sql<number>`coalesce((select sum(${payments.amountPaise}) from ${payments} where ${payments.invoiceId} = ${invoices.id}), 0)::float8`;
+  sql<number>`coalesce((select sum(${payments.amountPaise}) from ${payments} where ${payments.invoiceId} = "invoices"."id"), 0)::float8`;
 
 const listQuery = pageQuery.extend({
   status: z.enum(INVOICE_STATUS).optional(),

@@ -83,7 +83,7 @@ RB=$(rq "$AT" POST "/loans/$(echo "$L1" | json 'd.id')/return")
 check "a book returned on time has no fine" "$(echo "$RB" | json 'd.finePaise')" 0
 check "so there's nothing to collect" "$(rq "$AT" POST "/loans/$(echo "$L1" | json 'd.id')/collect-fine" | json 'd.error.code')" conflict
 check "the freed copy is available again" "$(rq "$SA" GET "/books?q=Physics+Vol+$S" | json 'd.items[0].available')" 1
-check "the open-loans filter lists student A's books" "$(rq "$AT" GET "/loans?status=open&q=LA-$S" | json 'd.total')" 3
+check "the open-loans filter lists the 2 books still out" "$(rq "$AT" GET "/loans?status=open&q=LA-$S" | json 'd.total')" 2
 check "the returned filter lists the two returns" "$(rq "$AT" GET "/loans?status=returned&q=LA-$S" | json 'd.total')" 2
 
 echo "--- deleting ---"

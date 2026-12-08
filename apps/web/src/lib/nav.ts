@@ -10,9 +10,11 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Exams", href: "/staff/exams" },
   { label: "Content", href: "/staff/content" },
   { label: "Assignments", href: "/staff/assignments" },
+  { label: "Announcements", href: "/staff/announcements" },
   { label: "Fees", href: "/admin/fees" },
   { label: "Attendance", href: "/admin/attendance" },
   { label: "Live classes", href: "/staff/live" },
+  { label: "Library", href: "/admin/library" },
 ];
 
 export const TEACHER_NAV: NavItem[] = [
@@ -21,15 +23,19 @@ export const TEACHER_NAV: NavItem[] = [
   { label: "Exams", href: "/staff/exams" },
   { label: "Content", href: "/staff/content" },
   { label: "Assignments", href: "/staff/assignments" },
+  { label: "Announcements", href: "/staff/announcements" },
   { label: "Attendance", href: "/teacher/attendance" },
   { label: "Live classes", href: "/staff/live" },
+  { label: "Library", href: "/library" },
 ];
 
 export const STUDENT_NAV: NavItem[] = [
   { label: "Home", href: "/student" },
   { label: "Learn", href: "/student/content" },
   { label: "Assignments", href: "/student/assignments" },
+  { label: "Announcements", href: "/student/announcements" },
   { label: "Attendance", href: "/student/attendance" },
   { label: "Fees", href: "/student/fees" },
   { label: "Live classes", href: "/student/live" },
+  { label: "Library", href: "/library" },
 ];

@@ -27,6 +27,7 @@ export const invoices = pgTable(
     amountPaise: integer("amount_paise").notNull(),
     dueOn: date("due_on"),
     status: invoiceStatusEnum("status").notNull().default("pending"),
+    lastRemindedAt: timestamp("last_reminded_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [index("invoices_tenant_idx").on(t.tenantId)],

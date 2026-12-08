@@ -18,6 +18,7 @@ export const liveClasses = pgTable(
     createdBy: uuid("created_by").references(() => users.id),
     startedAt: timestamp("started_at", { withTimezone: true }),
     endedAt: timestamp("ended_at", { withTimezone: true }),
+    reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [index("live_classes_tenant_idx").on(t.tenantId, t.scheduledAt)],
