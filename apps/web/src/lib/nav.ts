@@ -15,6 +15,8 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Attendance", href: "/admin/attendance" },
   { label: "Live classes", href: "/staff/live" },
   { label: "Library", href: "/admin/library" },
+  { label: "Placements", href: "/admin/placements" },
+  { label: "Analytics", href: "/staff/analytics" },
 ];
 
 export const TEACHER_NAV: NavItem[] = [
@@ -27,6 +29,7 @@ export const TEACHER_NAV: NavItem[] = [
   { label: "Attendance", href: "/teacher/attendance" },
   { label: "Live classes", href: "/staff/live" },
   { label: "Library", href: "/library" },
+  { label: "Analytics", href: "/staff/analytics" },
 ];
 
 export const STUDENT_NAV: NavItem[] = [
@@ -38,4 +41,5 @@ export const STUDENT_NAV: NavItem[] = [
   { label: "Fees", href: "/student/fees" },
   { label: "Live classes", href: "/student/live" },
   { label: "Library", href: "/library" },
+  { label: "Placements", href: "/student/placements" },
 ];

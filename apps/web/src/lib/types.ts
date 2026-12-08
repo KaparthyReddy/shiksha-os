@@ -441,3 +441,97 @@ export interface MyLoan {
   finePaise: number;
   fineCollected: boolean;
 }
+
+export interface DriveRow {
+  id: string;
+  companyName: string;
+  title: string;
+  packageText: string | null;
+  deadlineAt: string;
+  closedAt: string | null;
+  minPercentage: number | null;
+  minAttendance: number | null;
+  applicants: number;
+  placed: number;
+  open: boolean;
+}
+export interface DriveDetail {
+  id: string;
+  companyName: string;
+  title: string;
+  description: string | null;
+  packageText: string | null;
+  location: string | null;
+  deadlineAt: string;
+  closedAt: string | null;
+  minPercentage: number | null;
+  minAttendance: number | null;
+  open: boolean;
+  batches: { id: string; name: string }[];
+  applicants: {
+    id: string;
+    studentId: string;
+    name: string;
+    rollNo: string;
+    status: string;
+    percentage: number | null;
+    attendance: number | null;
+    overridden: boolean;
+    note: string | null;
+    appliedAt: string;
+  }[];
+}
+export interface MyDrive {
+  id: string;
+  companyName: string;
+  title: string;
+  description: string | null;
+  packageText: string | null;
+  location: string | null;
+  deadlineAt: string;
+  open: boolean;
+  minPercentage: number | null;
+  minAttendance: number | null;
+  eligible: boolean;
+  reasons: string[];
+  application: { status: string } | null;
+}
+export interface AcademicsOverview {
+  thresholds: { attendance: number; exam: number };
+  batches: {
+    id: string;
+    name: string;
+    courseName: string;
+    students: number;
+    attendancePercentage: number | null;
+    examAverage: number | null;
+  }[];
+}
+export interface BatchAnalytics {
+  batch: { id: string; name: string };
+  thresholds: { attendance: number; exam: number };
+  students: {
+    studentId: string;
+    name: string;
+    rollNo: string;
+    attendance: number | null;
+    exam: number | null;
+    attention: boolean;
+  }[];
+}
+export interface RevenueData {
+  months: { month: string; invoicedPaise: number; collectedPaise: number }[];
+  invoicedPaise: number;
+  collectedPaise: number;
+  outstandingPaise: number;
+  overduePaise: number;
+}
+export interface ReportCardData {
+  orgName: string;
+  studentName: string;
+  rollNo: string;
+  batches: string[];
+  exams: { title: string; date: string | null; score: number; maxScore: number; rank: number | null; attempted: number }[];
+  subjects: { subject: string; score: number; maxScore: number }[];
+  attendance: { present: number; late: number; absent: number; excused: number; percentage: number | null };
+}
