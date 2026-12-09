@@ -21,7 +21,12 @@ rq() { # token method path [body]
   else curl -s -X "$2" "$API$3" -H "authorization: Bearer $1"; fi
 }
 : > /tmp/pub.log
-pub() { local out; out=$(curl -s -D /tmp/pub.hdr -X POST "$API$1" -H 'content-type: application/json' -d "$2"); echo "$1 $(head -1 /tmp/pub.hdr | tr -d '\r') $(grep -i '^x-ratelimit-remaining' /tmp/pub.hdr | tr -d '\r')" >> /tmp/pub.log; printf '%s' "$out"; }
+pub() { # body-safe: path then the body, passed through untouched
+  local out p=$1; shift
+  out=$(curl -s -D /tmp/pub.hdr -X POST "$API$p" -H 'content-type: application/json' --data-binary "$*")
+  echo "$(date +%H:%M:%S) $p body=$(printf '%s' "$*" | cut -c1-80) $(head -1 /tmp/pub.hdr | tr -d '\r') $(grep -i '^x-ratelimit-remaining' /tmp/pub.hdr | tr -d '\r')" >> /tmp/pub.log
+  printf '%s' "$out"
+}
 mail_id() { curl -s "$MAILPIT/api/v1/messages?limit=200" | json "(d.messages.find(m=>m.To.some(t=>t.Address==='$EMAIL')&&m.Subject.includes('Reset'))||{}).ID"; }
 wait_mail() { local end=$((SECONDS + $1)) id; while [ "$SECONDS" -lt "$end" ]; do id=$(mail_id); if [ -n "$id" ] && [ "$id" != undefined ] && [ "$id" != PARSE-ERROR ]; then echo "$id"; return; fi; sleep 3; done; echo ""; }
 wait_sql() { local end=$((SECONDS + $1)); while [ "$SECONDS" -lt "$end" ]; do if [ "$(sql "$2")" = "$3" ]; then echo true; return; fi; sleep 2; done; echo false; }
@@ -54,8 +59,10 @@ FR=$(pub /auth/forgot-password "{\"tenant\":\"demo-academy\",\"email\":\"$EMAIL\
 echo "  debug: forgot raw -> $FR"
 echo "  debug: reset rows for $EMAIL: $(sql "select count(*) from password_resets pr join users u on u.id=pr.user_id where u.email='$EMAIL'")"
 check "forgot-password answers ok for a real account" "$(echo "$FR" | json 'd.ok')" true
-check "...and identically for an unknown email" "$(pub /auth/forgot-password "{\"tenant\":\"demo-academy\",\"email\":\"nobody$S@demo.test\"}" | json 'd.ok')" true
-check "...and for an unknown institute" "$(pub /auth/forgot-password "{\"tenant\":\"no-such-institute\",\"email\":\"$EMAIL\"}" | json 'd.ok')" true
+UNK=$(pub /auth/forgot-password "{\"tenant\":\"demo-academy\",\"email\":\"nobody$S@demo.test\"}")
+check "...and identically for an unknown email" "$(echo "$UNK" | json 'd.ok')" true
+NOINST=$(pub /auth/forgot-password "{\"tenant\":\"no-such-institute\",\"email\":\"$EMAIL\"}")
+check "...and for an unknown institute" "$(echo "$NOINST" | json 'd.ok')" true
 check "a malformed request is rejected" "$(pub /auth/forgot-password '{"tenant":"demo-academy","email":"not-an-email"}' | json 'd.error.code')" validation_error
 MID=$(wait_mail 60)
 check "the reset email arrives in Mailpit within 60s" "$([ -n "$MID" ] && echo yes)" yes

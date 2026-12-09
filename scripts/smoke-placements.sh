@@ -65,6 +65,8 @@ LA1=$(mine "$SA" "$D1"); LB1=$(mine "$SB" "$D1"); LC1=$(mine "$SC" "$D1")
 check "A is eligible for the exam-rule drive" "$(echo "$LA1" | json 'd.eligible')" true
 check "B isn't, and is told why" "$(echo "$LB1" | json 'd.reasons.join(" ").includes("below the minimum")')" true
 check "C isn't: no exam results yet" "$(echo "$LC1" | json 'd.reasons.join(" ").includes("no exam results")')" true
+echo "  debug: A view of D2 -> $(mine "$SA" "$D2")"
+echo "  debug: A report-card attendance -> $(rq "$AT" GET "/students/$ASID/report-card" | json 'JSON.stringify(d.attendance)')"
 check "A is eligible for the attendance drive" "$(mine "$SA" "$D2" | json 'd.eligible')" true
 check "B fails the attendance rule" "$(mine "$SB" "$D2" | json 'd.reasons.join(" ").includes("Attendance")')" true
 check "C has no attendance, and is told so" "$(mine "$SC" "$D2" | json 'd.reasons.join(" ").includes("none has been recorded")')" true
