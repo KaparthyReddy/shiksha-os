@@ -81,7 +81,9 @@ check "the deleted post leaves the student's feed" "$(rq "$SA" GET /me/announcem
 check "an admin deletes the other" "$(rq "$AT" DELETE "/announcements/$ID2" | json 'd.ok')" true
 
 echo "--- fee reminders ---"
-DUE=$(node -pe 'new Date(Date.now()+86400e3).toISOString().slice(0,10)')
+TZN=$(grep -E '^APP_TIMEZONE=' .env 2>/dev/null | cut -d= -f2- || true); TZN=${TZN:-Asia/Kolkata}
+# Tomorrow's date in the institute's timezone, which is what the reminder job compares against
+DUE=$(node -pe 'new Intl.DateTimeFormat("en-CA",{timeZone:process.argv[1]}).format(new Date(Date.now()+86400e3))' "$TZN")
 INV=$(rq "$AT" POST /invoices "{\"studentId\":\"$RSID\",\"amountPaise\":150000,\"dueOn\":\"$DUE\"}" | json 'd.id')
 PINV=$(rq "$AT" POST /invoices "{\"studentId\":\"$PSID\",\"amountPaise\":50000,\"dueOn\":\"$DUE\"}" | json 'd.id')
 rq "$AT" POST "/invoices/$PINV/payments" '{"amountPaise":50000,"method":"cash"}' >/dev/null
