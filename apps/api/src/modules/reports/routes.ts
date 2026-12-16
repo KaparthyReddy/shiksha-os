@@ -16,7 +16,7 @@ const student = requireRole("student");
 const remarkQuery = z.object({ remark: z.string().trim().max(300).optional() });
 
 /** Teachers may only see students in batches they are assigned to. */
-async function requireStudentAccess(tx: Tx, auth: AuthContext, studentId: string) {
+export async function requireStudentAccess(tx: Tx, auth: AuthContext, studentId: string) {
   if (auth.role !== "teacher") return;
   const [ok] = await tx
     .select({ id: enrollments.id })

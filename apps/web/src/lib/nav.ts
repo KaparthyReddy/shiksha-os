@@ -7,6 +7,7 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Batches", href: "/admin/batches" },
   { label: "Import", href: "/admin/import" },
   { label: "Questions", href: "/staff/questions" },
+  { label: "AI drafts", href: "/staff/ai/questions" },
   { label: "Exams", href: "/staff/exams" },
   { label: "Content", href: "/staff/content" },
   { label: "Assignments", href: "/staff/assignments" },
@@ -22,6 +23,7 @@ export const ADMIN_NAV: NavItem[] = [
 export const TEACHER_NAV: NavItem[] = [
   { label: "Home", href: "/teacher" },
   { label: "Questions", href: "/staff/questions" },
+  { label: "AI drafts", href: "/staff/ai/questions" },
   { label: "Exams", href: "/staff/exams" },
   { label: "Content", href: "/staff/content" },
   { label: "Assignments", href: "/staff/assignments" },
@@ -37,6 +39,7 @@ export const STUDENT_NAV: NavItem[] = [
   { label: "Learn", href: "/student/content" },
   { label: "Assignments", href: "/student/assignments" },
   { label: "Announcements", href: "/student/announcements" },
+  { label: "Ask AI", href: "/student/ask" },
   { label: "Attendance", href: "/student/attendance" },
   { label: "Fees", href: "/student/fees" },
   { label: "Live classes", href: "/student/live" },

@@ -17,6 +17,10 @@ const schema = z.object({
   STORAGE_LOCAL_DIR: z.string().default("./storage"),
   MAX_UPLOAD_MB: z.coerce.number().min(1).max(5000).default(100),
   PUBLIC_API_URL: z.string().url().optional(),
+  OLLAMA_URL: z.string().url().default("http://localhost:11434"),
+  OLLAMA_MODEL: z.string().min(1).default("llama3.2:3b"),
+  OLLAMA_QUESTION_MODEL: z.string().min(1).default("qwen2.5:7b-instruct"),
+  OLLAMA_TIMEOUT_MS: z.coerce.number().min(5000).max(900000).default(180000),
 });
 
 const parsed = schema.parse(process.env);

@@ -53,7 +53,7 @@ const doubtBody = z
       .min(1)
       .max(8),
   })
-  .refine((b) => b.messages[b.messages.length - 1]!.role === "user", {
+  .refine((b) => b.messages.length === 0 || b.messages[b.messages.length - 1]!.role === "user", {
     message: "The last message must be the student's question",
     path: ["messages"],
   })
