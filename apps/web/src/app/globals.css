@@ -3,3 +3,89 @@
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+/* ---- ShikshaOS pearl design tokens ---- */
+@theme {
+  --color-pearl: #fbfaf8;
+  --color-ink-950: #0a1030;
+  --color-ink-900: #121b3f;
+  --color-ink-800: #1d2857;
+  --color-ink-700: #2f3b6b;
+  --color-ink-600: #47527f;
+  --color-ink-500: #5a6590;
+  --color-ink-300: #a9b0cc;
+  --color-ink-200: #d3d7e6;
+  --color-ink-100: #e8eaf3;
+  --color-aqua-100: #d7fbf6;
+  --color-aqua-300: #6eebdd;
+  --color-aqua-400: #2fe0ce;
+  --color-aqua-700: #0a7f77;
+  --color-iris-300: #aeb9ff;
+  --color-rose-quartz: #f6bde6;
+  --color-marigold-300: #ffd98a;
+  --color-marigold-400: #ffc247;
+  --color-marigold-700: #9a5b00;
+  --color-success-600: #12805c;
+  --color-danger-600: #c2303f;
+}
+
+/* "inline" keeps these from becoming global variables, so the rest of the app keeps its current fonts. */
+@theme inline {
+  --font-ui: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@utility pearl-page {
+  background-color: var(--color-pearl);
+  background-image:
+    radial-gradient(1100px 560px at 8% -8%, rgb(174 185 255 / 0.28), transparent 60%),
+    radial-gradient(900px 520px at 98% 2%, rgb(110 235 221 / 0.26), transparent 58%),
+    radial-gradient(900px 560px at 55% 108%, rgb(246 189 230 / 0.24), transparent 62%);
+  background-attachment: fixed;
+}
+
+@utility glass {
+  position: relative;
+  background-color: rgb(255 255 255 / 0.66);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 18px 40px -24px rgb(18 27 63 / 0.35);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(110 235 221 / 0.85), rgb(174 185 255 / 0.85), rgb(246 189 230 / 0.85), rgb(255 217 138 / 0.85));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@utility aurora-fill {
+  background-image: linear-gradient(120deg, #6eebdd, #aeb9ff 55%, #f6bde6);
+}
+
+@utility aurora-text {
+  background-image: linear-gradient(100deg, #0e9f95, #5b6bff 55%, #c15bb4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility grid-paper {
+  background-image:
+    linear-gradient(rgb(18 27 63 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(18 27 63 / 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+@utility contour {
+  background-image: repeating-radial-gradient(circle at 18% 125%, transparent 0 26px, rgb(18 27 63 / 0.045) 26px 27px);
+}
