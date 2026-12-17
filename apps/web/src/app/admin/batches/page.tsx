@@ -10,7 +10,7 @@ export default async function BatchesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Courses and batches</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Courses and batches</h1>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="New course">
@@ -22,14 +22,14 @@ export default async function BatchesPage() {
               <input name="code" required placeholder="NEET-F" className={inputClass} />
             </Label>
           </ActionForm>
-          <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100 pt-2 text-sm">
-            {courses.length === 0 && <p className="py-2 text-slate-500">No courses yet.</p>}
+          <div className="mt-4 divide-y divide-ink-900/5 border-t border-ink-100 pt-2 text-sm">
+            {courses.length === 0 && <p className="py-2 text-ink-500">No courses yet.</p>}
             {courses.map((c) => (
               <div key={c.id} className="flex justify-between py-2">
                 <span>
-                  <span className="font-medium">{c.name}</span> <span className="text-slate-500">({c.code})</span>
+                  <span className="font-medium">{c.name}</span> <span className="text-ink-500">({c.code})</span>
                 </span>
-                <span className="text-slate-500">{c.batchCount} batches</span>
+                <span className="text-ink-500">{c.batchCount} batches</span>
               </div>
             ))}
           </div>
@@ -37,7 +37,7 @@ export default async function BatchesPage() {
 
         <Card title="New batch">
           {courses.length === 0 ? (
-            <p className="text-sm text-slate-500">Create a course first.</p>
+            <p className="text-sm text-ink-500">Create a course first.</p>
           ) : (
             <ActionForm action={createBatchAction} submitLabel="Create batch" className="grid gap-4 sm:grid-cols-2">
               <Label text="Course">
@@ -72,7 +72,7 @@ export default async function BatchesPage() {
       <Table head={["Batch", "Course", "Dates", "Enrolled"]}>
         {batches.length === 0 && (
           <tr>
-            <td colSpan={4} className="px-4 py-6 text-slate-500">
+            <td colSpan={4} className="px-4 py-6 text-ink-500">
               No batches yet.
             </td>
           </tr>
@@ -86,8 +86,8 @@ export default async function BatchesPage() {
                   {b.name}
                 </Link>
               </td>
-              <td className="px-4 py-3 text-slate-600">{b.courseName}</td>
-              <td className="px-4 py-3 text-slate-600">
+              <td className="px-4 py-3 text-ink-600">{b.courseName}</td>
+              <td className="px-4 py-3 text-ink-600">
                 {b.startsOn ?? "—"} to {b.endsOn ?? "—"}
               </td>
               <td className="px-4 py-3">
@@ -96,8 +96,8 @@ export default async function BatchesPage() {
                   {b.capacity ? ` / ${b.capacity}` : ""}
                 </div>
                 {pct !== null && (
-                  <div className="mt-1 h-1.5 w-32 rounded bg-slate-100">
-                    <div className="h-1.5 rounded bg-indigo-500" style={{ width: `${pct}%` }} />
+                  <div className="mt-1 h-1.5 w-32 rounded bg-ink-100">
+                    <div className="h-1.5 rounded aurora-fill" style={{ width: `${pct}%` }} />
                   </div>
                 )}
               </td>

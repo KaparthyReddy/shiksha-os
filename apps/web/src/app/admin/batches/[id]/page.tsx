@@ -27,11 +27,11 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/batches" className="text-sm text-slate-500 hover:underline">
+        <Link href="/admin/batches" className="text-sm text-ink-500 hover:underline">
           ← Courses and batches
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">{batch.name}</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{batch.name}</h1>
+        <p className="text-sm text-ink-500">
           {batch.courseName} · {batch.startsOn ?? "—"} to {batch.endsOn ?? "—"} · {batch.enrolled}
           {batch.capacity ? ` of ${batch.capacity}` : ""} students
         </p>
@@ -40,7 +40,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Enroll a student">
           {full ? (
-            <p className="text-sm text-amber-700">This batch is full.</p>
+            <p className="text-sm text-marigold-700">This batch is full.</p>
           ) : (
             <ActionForm action={enrollByRollAction} submitLabel="Enroll" inline>
               <input type="hidden" name="batchId" value={batch.id} />
@@ -50,13 +50,13 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         </Card>
 
         <Card title="Teachers">
-          <div className="divide-y divide-slate-100">
-            {teachers.length === 0 && <p className="py-2 text-sm text-slate-500">No teachers assigned yet. Teachers only see batches they are assigned to.</p>}
+          <div className="divide-y divide-ink-900/5">
+            {teachers.length === 0 && <p className="py-2 text-sm text-ink-500">No teachers assigned yet. Teachers only see batches they are assigned to.</p>}
             {teachers.map((t) => (
               <div key={t.facultyId} className="flex items-center justify-between gap-3 py-2 text-sm">
                 <div>
                   <div className="font-medium">{t.name}</div>
-                  <div className="text-xs text-slate-500">{t.designation ?? t.email}</div>
+                  <div className="text-xs text-ink-500">{t.designation ?? t.email}</div>
                 </div>
                 <ActionForm
                   action={unassignTeacherAction}
@@ -72,10 +72,10 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             ))}
           </div>
           {available.length > 0 && (
-            <div className="mt-4 border-t border-slate-100 pt-4">
+            <div className="mt-4 border-t border-ink-100 pt-4">
               <ActionForm action={assignTeacherAction} submitLabel="Assign" inline>
                 <input type="hidden" name="batchId" value={batch.id} />
-                <select name="facultyId" required defaultValue="" className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <select name="facultyId" required defaultValue="" className="rounded-xl border border-ink-200 px-3 py-2 text-sm">
                   <option value="" disabled>
                     Choose a teacher
                   </option>
@@ -94,7 +94,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
       <Table head={["Roll no.", "Name", "Enrolled on", ""]}>
         {batch.students.length === 0 && (
           <tr>
-            <td colSpan={4} className="px-4 py-6 text-slate-500">
+            <td colSpan={4} className="px-4 py-6 text-ink-500">
               No students enrolled yet.
             </td>
           </tr>
@@ -107,7 +107,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                 {s.name}
               </Link>
             </td>
-            <td className="px-4 py-3 text-slate-600">{s.enrolledAt.slice(0, 10)}</td>
+            <td className="px-4 py-3 text-ink-600">{s.enrolledAt.slice(0, 10)}</td>
             <td className="px-4 py-3 text-right">
               <ActionForm
                 action={unenrollAction}

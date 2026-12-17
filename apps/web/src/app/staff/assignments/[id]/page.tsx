@@ -24,11 +24,11 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/staff/assignments" className="text-sm text-slate-500 hover:underline">
+          <Link href="/staff/assignments" className="text-sm text-ink-500 hover:underline">
             ← Assignments
           </Link>
-          <h1 className="mt-1 text-xl font-semibold">{a.title}</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{a.title}</h1>
+          <p className="text-sm text-ink-500">
             {a.batchName} · due {fmtDateTime(a.dueAt)} · out of {a.maxMarks}
             {a.allowLate ? " · late work accepted" : ""}
           </p>
@@ -44,7 +44,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
         <Card title="Instructions">
           {a.instructions && <p className="whitespace-pre-wrap text-sm">{a.instructions}</p>}
           {a.attachment && (
-            <a href={a.attachment.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-indigo-600 hover:underline">
+            <a href={a.attachment.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-aqua-700 hover:underline">
               {a.attachment.name} ({fmtSize(a.attachment.size)})
             </a>
           )}
@@ -52,14 +52,14 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
       )}
 
       <section className="space-y-3">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">
+        <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">
           Students ({submitted} of {a.roster.length} submitted)
         </h2>
         {a.roster.map((r) => (
           <Card key={r.studentId}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-medium">{r.name}</span> <span className="text-xs text-slate-500">{r.rollNo}</span>
+                <span className="font-medium">{r.name}</span> <span className="text-xs text-ink-500">{r.rollNo}</span>
               </div>
               <div className="flex items-center gap-2">
                 {r.late && <Badge tone="amber">late</Badge>}
@@ -69,10 +69,10 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
 
             {r.submitted && (
               <div className="mt-3 space-y-3">
-                <div className="text-xs text-slate-500">Submitted {fmtDateTime(r.submittedAt)}</div>
-                {r.textAnswer && <p className="whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm">{r.textAnswer}</p>}
+                <div className="text-xs text-ink-500">Submitted {fmtDateTime(r.submittedAt)}</div>
+                {r.textAnswer && <p className="whitespace-pre-wrap rounded-xl bg-white/50 p-3 text-sm">{r.textAnswer}</p>}
                 {r.file && (
-                  <a href={r.file.url} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-indigo-600 hover:underline">
+                  <a href={r.file.url} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-aqua-700 hover:underline">
                     {r.file.name} ({fmtSize(r.file.size)})
                   </a>
                 )}

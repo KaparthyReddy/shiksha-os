@@ -15,11 +15,11 @@ export default async function AnnouncementsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Announcements</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Announcements</h1>
 
       <Card title="Post an announcement">
         {!admin && batches.length === 0 ? (
-          <p className="text-sm text-slate-500">You aren&apos;t assigned to any batch yet. An admin can assign you from the batch page.</p>
+          <p className="text-sm text-ink-500">You aren&apos;t assigned to any batch yet. An admin can assign you from the batch page.</p>
         ) : (
           <ActionForm action={postAnnouncementAction} submitLabel="Post announcement">
             <Label text="Audience">
@@ -39,7 +39,7 @@ export default async function AnnouncementsPage() {
               <textarea name="body" required rows={5} maxLength={5000} className={inputClass} />
             </Label>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="sendEmail" className="h-4 w-4 accent-indigo-600" />
+              <input type="checkbox" name="sendEmail" className="h-4 w-4 accent-ink-900" />
               Also email it to the students (up to 2,000 at a time)
             </label>
           </ActionForm>
@@ -47,13 +47,13 @@ export default async function AnnouncementsPage() {
       </Card>
 
       <section className="space-y-3">
-        {list.length === 0 && <p className="text-sm text-slate-500">Nothing posted yet.</p>}
+        {list.length === 0 && <p className="text-sm text-ink-500">Nothing posted yet.</p>}
         {list.map((a) => (
           <Card key={a.id}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="font-medium">{a.title}</div>
-                <div className="text-xs text-slate-500">
+                <div className="text-xs text-ink-500">
                   {a.authorName ?? "Staff"} · {fmtDateTime(a.createdAt)} · {a.batchName ?? "Everyone"}
                 </div>
               </div>
@@ -67,7 +67,7 @@ export default async function AnnouncementsPage() {
                 </ActionForm>
               </div>
             </div>
-            <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">{a.body}</p>
+            <p className="mt-3 whitespace-pre-wrap text-sm text-ink-700">{a.body}</p>
           </Card>
         ))}
       </section>

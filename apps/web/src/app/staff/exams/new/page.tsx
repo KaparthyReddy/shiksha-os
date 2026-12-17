@@ -9,10 +9,10 @@ export default async function NewExamPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/staff/exams" className="text-sm text-slate-500 hover:underline">
+        <Link href="/staff/exams" className="text-sm text-ink-500 hover:underline">
           ← Exams
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">New exam</h1>
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">New exam</h1>
       </div>
       <ExamBuilder
         batches={batches.map((b) => ({ id: b.id, name: b.name }))}

@@ -20,19 +20,19 @@ export default async function FacultyPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">Faculty</h1>
+        <h1 className="font-display text-3xl text-ink-950 font-semibold">Faculty</h1>
         <form method="get" className="flex gap-2">
           <input
             name="q"
             defaultValue={q}
             placeholder="Search name or email"
-            className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            className="w-64 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
           />
-          <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Search</button>
+          <button className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Search</button>
         </form>
       </div>
 
-      <details className="rounded-xl border border-slate-200 bg-white p-4">
+      <details className="rounded-2xl glass p-4">
         <summary className="cursor-pointer text-sm font-medium">Add a faculty member</summary>
         <div className="mt-4">
           <ActionForm action={createFacultyAction} submitLabel="Create account" className="grid gap-4 sm:grid-cols-2">
@@ -55,7 +55,7 @@ export default async function FacultyPage({
       <Table head={["Name", "Email", "Designation", "Subjects", "Status", ""]}>
         {list.items.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               No faculty found.
             </td>
           </tr>
@@ -63,7 +63,7 @@ export default async function FacultyPage({
         {list.items.map((f) => (
           <tr key={f.id}>
             <td className="px-4 py-3 font-medium">{f.name}</td>
-            <td className="px-4 py-3 text-slate-600">{f.email}</td>
+            <td className="px-4 py-3 text-ink-600">{f.email}</td>
             <td className="px-4 py-3">{f.designation ?? "—"}</td>
             <td className="px-4 py-3">{f.subjects && f.subjects.length > 0 ? f.subjects.join(", ") : "—"}</td>
             <td className="px-4 py-3">

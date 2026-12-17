@@ -12,11 +12,11 @@ export default async function AssignmentsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Assignments</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Assignments</h1>
 
       <Card title="New assignment">
         {batches.length === 0 ? (
-          <p className="text-sm text-slate-500">You aren&apos;t assigned to any batch yet.</p>
+          <p className="text-sm text-ink-500">You aren&apos;t assigned to any batch yet.</p>
         ) : (
           <ActionForm action={createAssignmentAction} submitLabel="Create assignment" className="grid gap-4 sm:grid-cols-2">
             <Label text="Batch">
@@ -49,7 +49,7 @@ export default async function AssignmentsPage() {
               <FileUpload name="attachmentFileId" label="Attachment (optional)" hint="A worksheet or reference file for the students." />
             </div>
             <label className="flex items-center gap-2 text-sm sm:col-span-2">
-              <input type="checkbox" name="allowLate" className="h-4 w-4 accent-indigo-600" />
+              <input type="checkbox" name="allowLate" className="h-4 w-4 accent-ink-900" />
               Accept late submissions (they are flagged as late)
             </label>
           </ActionForm>
@@ -59,7 +59,7 @@ export default async function AssignmentsPage() {
       <Table head={["Assignment", "Batch", "Deadline", "Max", "Submitted", "Graded"]}>
         {list.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               No assignments yet.
             </td>
           </tr>
@@ -71,8 +71,8 @@ export default async function AssignmentsPage() {
                 {a.title}
               </Link>
             </td>
-            <td className="px-4 py-3 text-slate-600">{a.batchName}</td>
-            <td className="px-4 py-3 text-xs text-slate-600">{fmtDateTime(a.dueAt)}</td>
+            <td className="px-4 py-3 text-ink-600">{a.batchName}</td>
+            <td className="px-4 py-3 text-xs text-ink-600">{fmtDateTime(a.dueAt)}</td>
             <td className="px-4 py-3">{a.maxMarks}</td>
             <td className="px-4 py-3">
               {a.submitted} / {a.enrolled}

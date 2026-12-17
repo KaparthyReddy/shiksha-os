@@ -25,7 +25,7 @@ interface ChatLine {
   mine: boolean;
 }
 
-const VIDEO_CLASS = "w-full rounded-xl bg-black object-contain";
+const VIDEO_CLASS = "w-full rounded-2xl bg-black object-contain";
 const encode = (o: unknown) => new TextEncoder().encode(JSON.stringify(o));
 
 function roleOf(meta: string | undefined): string {
@@ -232,27 +232,27 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
     roomRef.current?.disconnect();
   }
 
-  const card = "mx-auto mt-24 max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm";
+  const card = "mx-auto mt-24 max-w-md rounded-2xl glass p-8 text-center shadow-sm";
 
   if (phase === "idle" || phase === "connecting" || phase === "error") {
     return (
-      <main className="min-h-screen bg-slate-50 p-6">
+      <main className="min-h-screen p-6">
         <div className={card}>
-          <h1 className="text-xl font-semibold">{isStaff ? "Start your class" : "Join the class"}</h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <h1 className="font-display text-3xl text-ink-950 font-semibold">{isStaff ? "Start your class" : "Join the class"}</h1>
+          <p className="mt-2 text-sm text-ink-600">
             {isStaff
               ? "Joining starts the class for your students. You can turn on your camera, microphone or screen share once you're in."
               : "You'll watch and listen, and you can use chat and raise your hand."}
           </p>
-          {error && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+          {error && <p className="mt-4 rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">{error}</p>}
           <div className="mt-6 flex justify-center gap-3">
-            <Link href={backHref} className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">
+            <Link href={backHref} className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">
               Back
             </Link>
             <button
               onClick={() => void join()}
               disabled={phase === "connecting"}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
             >
               {phase === "connecting" ? "Connecting…" : "Join class"}
             </button>
@@ -264,11 +264,11 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
 
   if (phase === "ended") {
     return (
-      <main className="min-h-screen bg-slate-50 p-6">
+      <main className="min-h-screen p-6">
         <div className={card}>
-          <h1 className="text-xl font-semibold">The class has ended</h1>
-          <p className="mt-2 text-sm text-slate-600">You&apos;re no longer connected.</p>
-          <Link href={backHref} className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+          <h1 className="font-display text-3xl text-ink-950 font-semibold">The class has ended</h1>
+          <p className="mt-2 text-sm text-ink-600">You&apos;re no longer connected.</p>
+          <Link href={backHref} className="mt-6 inline-block rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800">
             Back
           </Link>
         </div>
@@ -276,16 +276,16 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
     );
   }
 
-  const btn = "rounded-lg border px-3 py-2 text-sm";
-  const on = "border-indigo-500 bg-indigo-50 text-indigo-800";
-  const off = "border-slate-300 hover:bg-slate-100";
+  const btn = "rounded-xl border px-3 py-2 text-sm";
+  const on = "border-aqua-400 bg-aqua-100/60 text-aqua-700";
+  const off = "border-ink-200 hover:bg-white/70";
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3">
+    <div className="min-h-screen">
+      <header className="flex items-center justify-between gap-3 border-b border-ink-200 bg-white/80 px-4 py-3">
         <div className="min-w-0">
           <div className="truncate font-semibold">{info?.title}</div>
-          <div className="text-xs text-emerald-700">● Live</div>
+          <div className="text-xs text-success-600">● Live</div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {isStaff ? (
@@ -299,7 +299,7 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
               <button onClick={() => void toggle("share")} className={`${btn} ${share ? on : off}`}>
                 {share ? "Stop sharing" : "Share screen"}
               </button>
-              <button onClick={() => void endForEveryone()} className="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700">
+              <button onClick={() => void endForEveryone()} className="rounded-xl bg-danger-600 px-3 py-2 text-sm font-medium text-white hover:brightness-110">
                 End class
               </button>
             </>
@@ -314,12 +314,12 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
         </div>
       </header>
 
-      {notice && <div className="bg-amber-100 px-4 py-2 text-sm text-amber-900">{notice}</div>}
+      {notice && <div className="bg-marigold-300/40 px-4 py-2 text-sm text-marigold-700">{notice}</div>}
 
       <main className="mx-auto grid max-w-6xl gap-4 p-4 lg:grid-cols-[1fr_320px]">
         <section>
           <div ref={stageRef} className="grid gap-3 empty:hidden" />
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-ink-500">
             {isStaff
               ? "Your camera and screen share appear here. Students see them live."
               : "The teacher's camera and screen share appear here once they are on."}
@@ -328,13 +328,13 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
         </section>
 
         <aside className="space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">In class ({people.length})</div>
+          <div className="rounded-2xl glass p-3">
+            <div className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-ink-500">In class ({people.length})</div>
             <ul className="max-h-40 space-y-1 overflow-auto text-sm">
               {people.map((p) => (
                 <li key={p.identity} className="flex items-center justify-between">
                   <span>
-                    {p.name} {p.role === "teacher" && <span className="text-xs text-indigo-600">(teacher)</span>}
+                    {p.name} {p.role === "teacher" && <span className="text-xs text-aqua-700">(teacher)</span>}
                   </span>
                   {p.hand && <span title="Hand raised">✋</span>}
                 </li>
@@ -342,14 +342,14 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
             </ul>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">Chat</div>
+          <div className="rounded-2xl glass p-3">
+            <div className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-ink-500">Chat</div>
             <div ref={chatBox} className="h-56 space-y-1 overflow-auto text-sm">
-              {chat.length === 0 && <p className="text-slate-400">No messages yet.</p>}
+              {chat.length === 0 && <p className="text-ink-500">No messages yet.</p>}
               {chat.map((c) => (
                 <div key={c.id} className={c.mine ? "text-right" : ""}>
-                  <span className="text-xs text-slate-500">{c.from}</span>
-                  <div className={`inline-block max-w-full whitespace-pre-wrap break-words rounded-lg px-2 py-1 ${c.mine ? "bg-indigo-50" : "bg-slate-100"}`}>
+                  <span className="text-xs text-ink-500">{c.from}</span>
+                  <div className={`inline-block max-w-full whitespace-pre-wrap break-words rounded-xl px-2 py-1 ${c.mine ? "bg-aqua-100/60" : "bg-ink-100"}`}>
                     {c.text}
                   </div>
                 </div>
@@ -361,9 +361,9 @@ export default function LiveRoom({ classId, isStaff, backHref }: { classId: stri
                 onChange={(e) => setDraft(e.target.value)}
                 maxLength={500}
                 placeholder="Type a message"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400"
               />
-              <button className="rounded-lg bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-800">Send</button>
+              <button className="rounded-xl bg-ink-900 px-3 py-2 text-sm text-white hover:bg-ink-800">Send</button>
             </form>
           </div>
         </aside>

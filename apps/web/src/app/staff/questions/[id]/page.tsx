@@ -20,11 +20,11 @@ export default async function EditQuestionPage({ params }: { params: Promise<{ i
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/staff/questions" className="text-sm text-slate-500 hover:underline">
+        <Link href="/staff/questions" className="text-sm text-ink-500 hover:underline">
           ← Question bank
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">Edit question</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">Edit question</h1>
+        <p className="text-sm text-ink-500">
           A question can&apos;t be edited once students have attempted an exam that contains it, because that would change graded results.
         </p>
       </div>

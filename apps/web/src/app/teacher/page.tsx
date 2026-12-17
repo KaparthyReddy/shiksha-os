@@ -11,22 +11,22 @@ export default async function TeacherHome() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">Your batches</h2>
+        <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">Your batches</h2>
         {batches.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-500">
+          <p className="rounded-2xl glass p-4 text-sm text-ink-500">
             You aren&apos;t assigned to any batch yet. Ask an admin to assign you from the batch page.
           </p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {batches.map((b) => (
-              <div key={b.id} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div key={b.id} className="rounded-2xl glass p-4">
                 <div className="font-medium">{b.name}</div>
-                <div className="text-xs text-slate-500">{b.courseName}</div>
+                <div className="text-xs text-ink-500">{b.courseName}</div>
                 <div className="mt-2 text-sm">
                   {b.enrolled}
                   {b.capacity ? ` / ${b.capacity}` : ""} students
                 </div>
-                <Link href={`/teacher/attendance?batchId=${b.id}`} className="mt-3 inline-block text-sm text-indigo-600 hover:underline">
+                <Link href={`/teacher/attendance?batchId=${b.id}`} className="mt-3 inline-block text-sm text-aqua-700 hover:underline">
                   Mark attendance
                 </Link>
               </div>
@@ -37,15 +37,15 @@ export default async function TeacherHome() {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">Exams</h2>
-          <Link href="/staff/exams/new" className="text-sm text-indigo-600 hover:underline">
+          <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">Exams</h2>
+          <Link href="/staff/exams/new" className="text-sm text-aqua-700 hover:underline">
             New exam
           </Link>
         </div>
         <Table head={["Title", "Status", "Questions", "Duration", "Attempts"]}>
           {exams.items.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-4 py-6 text-slate-500">
+              <td colSpan={5} className="px-4 py-6 text-ink-500">
                 No exams yet.
               </td>
             </tr>

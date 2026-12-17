@@ -25,11 +25,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <Link href="/admin/students" className="text-sm text-slate-500 hover:underline">
+          <Link href="/admin/students" className="text-sm text-ink-500 hover:underline">
             ← Students
           </Link>
-          <h1 className="mt-1 text-xl font-semibold">{student.name}</h1>
-          <p className="text-sm text-slate-500">{student.email}</p>
+          <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{student.name}</h1>
+          <p className="text-sm text-ink-500">{student.email}</p>
         </div>
         <Badge tone={student.isActive ? "green" : "red"}>{student.isActive ? "Active" : "Deactivated"}</Badge>
       </div>
@@ -55,15 +55,15 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
 
         <div className="space-y-6">
           <Card title="Batches">
-            <div className="divide-y divide-slate-100">
-              {student.batches.length === 0 && <p className="py-2 text-sm text-slate-500">Not enrolled in any batch.</p>}
+            <div className="divide-y divide-ink-900/5">
+              {student.batches.length === 0 && <p className="py-2 text-sm text-ink-500">Not enrolled in any batch.</p>}
               {student.batches.map((b) => (
                 <div key={b.batchId} className="flex items-center justify-between gap-3 py-2 text-sm">
                   <div>
                     <Link href={`/admin/batches/${b.batchId}`} className="font-medium hover:underline">
                       {b.batchName}
                     </Link>
-                    <div className="text-xs text-slate-500">{b.courseName}</div>
+                    <div className="text-xs text-ink-500">{b.courseName}</div>
                   </div>
                   <ActionForm
                     action={unenrollAction}
@@ -79,10 +79,10 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
               ))}
             </div>
             {open.length > 0 && (
-              <div className="mt-4 border-t border-slate-100 pt-4">
+              <div className="mt-4 border-t border-ink-100 pt-4">
                 <ActionForm action={enrollAction} submitLabel="Enroll" inline>
                   <input type="hidden" name="studentId" value={student.id} />
-                  <select name="batchId" required defaultValue="" className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                  <select name="batchId" required defaultValue="" className="rounded-xl border border-ink-200 px-3 py-2 text-sm">
                     <option value="" disabled>
                       Choose a batch
                     </option>
@@ -100,7 +100,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           <ReportCardCard studentId={student.id} />
 
           <Card title="Account">
-            <p className="mb-3 text-sm text-slate-600">
+            <p className="mb-3 text-sm text-ink-600">
               Deactivating blocks sign-in and token refresh straight away. An access token already issued keeps working
               for up to 15 minutes.
             </p>

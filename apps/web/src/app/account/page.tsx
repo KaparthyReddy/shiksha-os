@@ -9,17 +9,17 @@ export default async function AccountPage() {
 
   return (
     <div className="max-w-xl space-y-6">
-      <h1 className="text-xl font-semibold">Account</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Account</h1>
 
       <Card title="Profile">
         <dl className="grid grid-cols-[110px_1fr] gap-y-2 text-sm">
-          <dt className="text-slate-500">Name</dt>
+          <dt className="text-ink-500">Name</dt>
           <dd>{me.name}</dd>
-          <dt className="text-slate-500">Email</dt>
+          <dt className="text-ink-500">Email</dt>
           <dd>{me.email}</dd>
-          <dt className="text-slate-500">Role</dt>
+          <dt className="text-ink-500">Role</dt>
           <dd className="capitalize">{me.role}</dd>
-          <dt className="text-slate-500">Institute</dt>
+          <dt className="text-ink-500">Institute</dt>
           <dd>{tenant.name}</dd>
         </dl>
       </Card>
@@ -35,7 +35,7 @@ export default async function AccountPage() {
           <Label text="Confirm new password">
             <input name="confirmPassword" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
           </Label>
-          <p className="text-xs text-slate-500">At least 8 characters. Changing it signs out every other device.</p>
+          <p className="text-xs text-ink-500">At least 8 characters. Changing it signs out every other device.</p>
         </ActionForm>
       </Card>
     </div>

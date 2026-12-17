@@ -11,7 +11,7 @@ export default async function PlacementsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Placements</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Placements</h1>
 
       <Card title="Post a drive">
         <ActionForm action={createDriveAction} submitLabel="Post drive" className="grid gap-4 sm:grid-cols-2">
@@ -42,12 +42,12 @@ export default async function PlacementsPage() {
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {batches.map((b) => (
                 <label key={b.id} className="flex items-center gap-2">
-                  <input type="checkbox" name="batchId" value={b.id} className="h-4 w-4 accent-indigo-600" />
+                  <input type="checkbox" name="batchId" value={b.id} className="h-4 w-4 accent-ink-900" />
                   {b.name}
                 </label>
               ))}
             </div>
-            <p className="mt-1 text-xs text-slate-500">Leave all unticked to open it to every batch.</p>
+            <p className="mt-1 text-xs text-ink-500">Leave all unticked to open it to every batch.</p>
           </div>
           <div className="sm:col-span-2">
             <Label text="Description (optional)">
@@ -60,7 +60,7 @@ export default async function PlacementsPage() {
       <Table head={["Drive", "Deadline", "Rules", "Applicants", "Placed", "Status"]}>
         {drives.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               No drives yet.
             </td>
           </tr>
@@ -71,13 +71,13 @@ export default async function PlacementsPage() {
               <Link href={`/admin/placements/${d.id}`} className="font-medium hover:underline">
                 {d.companyName}
               </Link>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-ink-500">
                 {d.title}
                 {d.packageText ? ` · ${d.packageText}` : ""}
               </div>
             </td>
-            <td className="px-4 py-3 text-xs text-slate-600">{fmtDateTime(d.deadlineAt)}</td>
-            <td className="px-4 py-3 text-xs text-slate-600">
+            <td className="px-4 py-3 text-xs text-ink-600">{fmtDateTime(d.deadlineAt)}</td>
+            <td className="px-4 py-3 text-xs text-ink-600">
               {d.minPercentage === null && d.minAttendance === null
                 ? "None"
                 : [d.minPercentage !== null ? `exam ≥ ${d.minPercentage}%` : null, d.minAttendance !== null ? `attendance ≥ ${d.minAttendance}%` : null]

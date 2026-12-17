@@ -33,7 +33,7 @@ export default function AiStatusBanner({ need }: { need: "general" | "questions"
     };
   }, []);
 
-  const box = "rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900";
+  const box = "rounded-xl bg-marigold-300/25 px-3 py-2 text-sm text-marigold-700";
   if (failed) return <p className={box}>Couldn&apos;t check the AI helper. Try reloading the page.</p>;
   if (!status) return null;
 
@@ -52,5 +52,5 @@ export default function AiStatusBanner({ need }: { need: "general" | "questions"
       </p>
     );
   }
-  return <p className="text-xs text-slate-500">Runs on the institute&apos;s own server with {model.resolved}. Nothing is sent to an outside service.</p>;
+  return <p className="text-xs text-ink-500">Runs on the institute&apos;s own server with {model.resolved}. Nothing is sent to an outside service.</p>;
 }

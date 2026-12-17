@@ -17,8 +17,8 @@ export default async function AdminLibrary({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">Library</h1>
-        <Link href="/admin/library/loans" className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">
+        <h1 className="font-display text-3xl text-ink-950 font-semibold">Library</h1>
+        <Link href="/admin/library/loans" className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">
           Loans and fines
         </Link>
       </div>
@@ -48,15 +48,15 @@ export default async function AdminLibrary({ searchParams }: { searchParams: Pro
           name="q"
           defaultValue={q}
           placeholder="Search title, author, ISBN or category"
-          className="w-80 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          className="w-80 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
         />
-        <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Search</button>
+        <button className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Search</button>
       </form>
 
       <Table head={["Book", "Available", "Issue to a student", "Copies", ""]}>
         {list.items.length === 0 && (
           <tr>
-            <td colSpan={5} className="px-4 py-6 text-slate-500">
+            <td colSpan={5} className="px-4 py-6 text-ink-500">
               No books found.
             </td>
           </tr>
@@ -65,7 +65,7 @@ export default async function AdminLibrary({ searchParams }: { searchParams: Pro
           <tr key={b.id}>
             <td className="px-4 py-3">
               <div className="font-medium">{b.title}</div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-ink-500">
                 {b.author}
                 {b.category ? ` · ${b.category}` : ""}
                 {b.isbn ? ` · ${b.isbn}` : ""}
@@ -80,16 +80,16 @@ export default async function AdminLibrary({ searchParams }: { searchParams: Pro
               {b.available > 0 ? (
                 <ActionForm action={issueBookAction} submitLabel="Issue" inline>
                   <input type="hidden" name="bookId" value={b.id} />
-                  <input name="rollNo" required placeholder="Roll number" className="w-36 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                  <input name="rollNo" required placeholder="Roll number" className="w-36 rounded-xl border border-ink-200 px-3 py-2 text-sm" />
                 </ActionForm>
               ) : (
-                <span className="text-xs text-slate-500">All copies are out</span>
+                <span className="text-xs text-ink-500">All copies are out</span>
               )}
             </td>
             <td className="px-4 py-3">
               <ActionForm action={setCopiesAction} submitLabel="Set" variant="plain" inline>
                 <input type="hidden" name="id" value={b.id} />
-                <input name="copies" type="number" min={1} max={1000} defaultValue={b.copies} className="w-20 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input name="copies" type="number" min={1} max={1000} defaultValue={b.copies} className="w-20 rounded-xl border border-ink-200 px-3 py-2 text-sm" />
               </ActionForm>
             </td>
             <td className="px-4 py-3 text-right">
@@ -102,7 +102,7 @@ export default async function AdminLibrary({ searchParams }: { searchParams: Pro
       </Table>
 
       <Pager page={page} pageSize={PAGE_SIZE} total={list.total} hrefFor={(p) => `/admin/library${qs({ q, page: p > 1 ? p : undefined })}`} />
-      <p className="text-xs text-slate-500">Loans last 14 days. A student can hold 3 books, and can&apos;t borrow while one is overdue. The fine is ₹2 a day.</p>
+      <p className="text-xs text-ink-500">Loans last 14 days. A student can hold 3 books, and can&apos;t borrow while one is overdue. The fine is ₹2 a day.</p>
     </div>
   );
 }

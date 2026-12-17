@@ -31,7 +31,7 @@ export default async function FeesPage({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Fees</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Fees</h1>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Invoiced" value={inr(summary.invoicedPaise)} />
@@ -54,11 +54,11 @@ export default async function FeesPage({
             </Label>
           </ActionForm>
           {plans.length > 0 && (
-            <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100 pt-2 text-sm">
+            <div className="mt-4 divide-y divide-ink-900/5 border-t border-ink-100 pt-2 text-sm">
               {plans.map((p) => (
                 <div key={p.id} className="flex justify-between py-1.5">
                   <span>{p.name}</span>
-                  <span className="text-slate-500">{inr(p.amountPaise)}</span>
+                  <span className="text-ink-500">{inr(p.amountPaise)}</span>
                 </div>
               ))}
             </div>
@@ -67,7 +67,7 @@ export default async function FeesPage({
 
         <Card title="Invoice a whole batch">
           {plans.length === 0 || batches.length === 0 ? (
-            <p className="text-sm text-slate-500">Create a fee plan and a batch first.</p>
+            <p className="text-sm text-ink-500">Create a fee plan and a batch first.</p>
           ) : (
             <ActionForm action={bulkInvoiceAction} submitLabel="Create invoices">
               <Label text="Batch">
@@ -97,7 +97,7 @@ export default async function FeesPage({
               <Label text="Due date (optional)">
                 <input name="dueOn" type="date" className={inputClass} />
               </Label>
-              <p className="text-xs text-slate-500">Students who already have an invoice for this plan are skipped.</p>
+              <p className="text-xs text-ink-500">Students who already have an invoice for this plan are skipped.</p>
             </ActionForm>
           )}
         </Card>
@@ -132,9 +132,9 @@ export default async function FeesPage({
           name="q"
           defaultValue={q}
           placeholder="Search student name or roll no."
-          className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          className="w-64 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
         />
-        <select name="status" defaultValue={status ?? ""} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <select name="status" defaultValue={status ?? ""} className="rounded-xl border border-ink-200 px-3 py-2 text-sm">
           <option value="">All statuses</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -142,13 +142,13 @@ export default async function FeesPage({
             </option>
           ))}
         </select>
-        <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Filter</button>
+        <button className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Filter</button>
       </form>
 
       <Table head={["Student", "Amount", "Paid", "Outstanding", "Due", "Status"]}>
         {list.items.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               No invoices found.
             </td>
           </tr>
@@ -159,12 +159,12 @@ export default async function FeesPage({
               <Link href={`/admin/fees/${i.id}`} className="font-medium hover:underline">
                 {i.studentName}
               </Link>
-              <div className="text-xs text-slate-500">{i.rollNo}</div>
+              <div className="text-xs text-ink-500">{i.rollNo}</div>
             </td>
             <td className="px-4 py-3">{inr(i.amountPaise)}</td>
             <td className="px-4 py-3">{inr(i.paidPaise)}</td>
             <td className="px-4 py-3">{inr(i.outstandingPaise)}</td>
-            <td className="px-4 py-3 text-slate-600">{i.dueOn ?? "—"}</td>
+            <td className="px-4 py-3 text-ink-600">{i.dueOn ?? "—"}</td>
             <td className="px-4 py-3">
               <span className="flex flex-wrap gap-1">
                 <Badge tone={tone[i.status as keyof typeof tone] ?? "slate"}>{i.status}</Badge>

@@ -80,26 +80,26 @@ export default function DoubtSolver() {
               setMessages([]);
               setError(null);
             }}
-            className="mt-5 rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100"
+            className="mt-5 rounded-xl border border-ink-200 px-3 py-2 text-sm hover:bg-white/70"
           >
             Start a new conversation
           </button>
         )}
       </div>
 
-      <div ref={box} className="h-[26rem] space-y-3 overflow-auto rounded-xl border border-slate-200 bg-white p-4">
-        {messages.length === 0 && <p className="text-sm text-slate-500">Ask anything you&apos;re stuck on. For example: &quot;Why does a heavier ball fall as fast as a light one?&quot;</p>}
+      <div ref={box} className="h-[26rem] space-y-3 overflow-auto rounded-2xl glass p-4">
+        {messages.length === 0 && <p className="text-sm text-ink-500">Ask anything you&apos;re stuck on. For example: &quot;Why does a heavier ball fall as fast as a light one?&quot;</p>}
         {messages.map((m, i) => (
           <div key={i} className={m.role === "user" ? "text-right" : ""}>
-            <div className={`inline-block max-w-[85%] whitespace-pre-wrap break-words rounded-xl px-3 py-2 text-left text-sm ${m.role === "user" ? "bg-indigo-50" : "bg-slate-100"}`}>
+            <div className={`inline-block max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-left text-sm ${m.role === "user" ? "bg-aqua-100/60" : "bg-ink-100"}`}>
               {m.content}
             </div>
           </div>
         ))}
-        {busy && <p className="text-sm text-slate-500">Thinking… this can take a little while.</p>}
+        {busy && <p className="text-sm text-ink-500">Thinking… this can take a little while.</p>}
       </div>
 
-      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">{error}</p>}
 
       <form onSubmit={(e) => void send(e)} className="flex gap-2">
         <textarea
@@ -111,11 +111,11 @@ export default function DoubtSolver() {
           placeholder="Type your question. Press Enter to send, Shift+Enter for a new line."
           className={`${inputClass} !mt-0`}
         />
-        <button disabled={busy || !draft.trim()} className="shrink-0 rounded-lg bg-indigo-600 px-5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60">
+        <button disabled={busy || !draft.trim()} className="shrink-0 rounded-xl bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60">
           Ask
         </button>
       </form>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-ink-500">
         The AI can make mistakes, especially in maths. Check important answers with your teacher. Your questions are not saved.
       </p>
     </div>

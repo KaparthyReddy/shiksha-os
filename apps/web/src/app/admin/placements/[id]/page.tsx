@@ -28,13 +28,13 @@ export default async function DrivePage({ params }: { params: Promise<{ id: stri
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/admin/placements" className="text-sm text-slate-500 hover:underline">
+          <Link href="/admin/placements" className="text-sm text-ink-500 hover:underline">
             ← Placements
           </Link>
-          <h1 className="mt-1 text-xl font-semibold">
+          <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">
             {d.companyName}: {d.title}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-500">
             {[d.packageText, d.location].filter(Boolean).join(" · ") || "No package or location given"} · apply by {fmtDateTime(d.deadlineAt)}
           </p>
         </div>
@@ -42,11 +42,11 @@ export default async function DrivePage({ params }: { params: Promise<{ id: stri
       </div>
 
       <Card title="Eligibility">
-        <p className="text-sm text-slate-700">{rules ? `Students need ${rules}.` : "No academic requirements."}</p>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="text-sm text-ink-700">{rules ? `Students need ${rules}.` : "No academic requirements."}</p>
+        <p className="mt-1 text-sm text-ink-600">
           Open to: {d.batches.length > 0 ? d.batches.map((b) => b.name).join(", ") : "every batch"}.
         </p>
-        {d.description && <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">{d.description}</p>}
+        {d.description && <p className="mt-3 whitespace-pre-wrap text-sm text-ink-700">{d.description}</p>}
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {d.closedAt ? (
             <ActionForm action={reopenDriveAction} submitLabel="Reopen drive" variant="plain" inline>
@@ -70,7 +70,7 @@ export default async function DrivePage({ params }: { params: Promise<{ id: stri
           <input type="hidden" name="driveId" value={d.id} />
           <input name="rollNo" required placeholder="Roll number" className={`${inputClass} !mt-0 w-44`} />
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="override" className="h-4 w-4 accent-indigo-600" />
+            <input type="checkbox" name="override" className="h-4 w-4 accent-ink-900" />
             Add even if not eligible
           </label>
         </ActionForm>
@@ -79,7 +79,7 @@ export default async function DrivePage({ params }: { params: Promise<{ id: stri
       <Table head={["Student", "Exam avg", "Attendance", "Applied", "Status", ""]}>
         {d.applicants.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               Nobody has applied yet.
             </td>
           </tr>
@@ -88,11 +88,11 @@ export default async function DrivePage({ params }: { params: Promise<{ id: stri
           <tr key={a.id}>
             <td className="px-4 py-3">
               <div className="font-medium">{a.name}</div>
-              <div className="text-xs text-slate-500">{a.rollNo}</div>
+              <div className="text-xs text-ink-500">{a.rollNo}</div>
             </td>
             <td className="px-4 py-3">{pct(a.percentage)}</td>
             <td className="px-4 py-3">{pct(a.attendance)}</td>
-            <td className="px-4 py-3 text-xs text-slate-600">{fmtDateTime(a.appliedAt)}</td>
+            <td className="px-4 py-3 text-xs text-ink-600">{fmtDateTime(a.appliedAt)}</td>
             <td className="px-4 py-3">
               <span className="flex flex-wrap gap-1">
                 <Badge tone={STATUS_TONE[a.status as keyof typeof STATUS_TONE] ?? "slate"}>{STATUS_LABEL[a.status] ?? a.status}</Badge>
@@ -120,7 +120,7 @@ export default async function DrivePage({ params }: { params: Promise<{ id: stri
           </tr>
         ))}
       </Table>
-      <p className="text-xs text-slate-500">Exam average and attendance are the student&apos;s numbers at the moment they applied.</p>
+      <p className="text-xs text-ink-500">Exam average and attendance are the student&apos;s numbers at the moment they applied.</p>
     </div>
   );
 }

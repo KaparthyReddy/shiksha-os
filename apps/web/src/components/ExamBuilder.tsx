@@ -124,14 +124,14 @@ export default function ExamBuilder({
             <input name="endsAt" type="datetime-local" className={inputClass} />
           </label>
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" name="shuffle" defaultChecked className="h-4 w-4 accent-indigo-600" />
+            <input type="checkbox" name="shuffle" defaultChecked className="h-4 w-4 accent-ink-900" />
             Shuffle question and option order for each student
           </label>
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" name="hideResults" className="h-4 w-4 accent-indigo-600" />
+            <input type="checkbox" name="hideResults" className="h-4 w-4 accent-ink-900" />
             Hide results from students until I release them
           </label>
-          <p className="text-xs text-slate-500 sm:col-span-2">
+          <p className="text-xs text-ink-500 sm:col-span-2">
             Times are in {timezone}. Each student&apos;s clock starts when they begin, and never runs past the closing time.
           </p>
         </div>
@@ -139,26 +139,26 @@ export default function ExamBuilder({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title={`Exam questions (${picked.length}) · ${totalMarks} marks`}>
-          {picked.length === 0 && <p className="text-sm text-slate-500">Nothing yet. Add questions from the bank on the right.</p>}
+          {picked.length === 0 && <p className="text-sm text-ink-500">Nothing yet. Add questions from the bank on the right.</p>}
           <ol className="space-y-2">
             {picked.map((x, i) => (
-              <li key={x.id} className="flex items-start gap-2 rounded-lg border border-slate-200 p-2 text-sm">
+              <li key={x.id} className="flex items-start gap-2 rounded-xl border border-ink-200 p-2 text-sm">
                 <input type="hidden" name="questionId" value={x.id} />
-                <span className="w-6 shrink-0 pt-0.5 text-slate-500">{i + 1}.</span>
+                <span className="w-6 shrink-0 pt-0.5 text-ink-500">{i + 1}.</span>
                 <div className="min-w-0 flex-1">
                   <div>{clip(x.body, 110)}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-ink-500">
                     {x.subject} · {TYPE[x.type]} · +{x.marks}/−{x.negativeMarks}
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-1">
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up" className="rounded border border-slate-300 px-2 py-0.5 hover:bg-slate-100 disabled:opacity-40">
+                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up" className="rounded border border-ink-200 px-2 py-0.5 hover:bg-white/70 disabled:opacity-40">
                     ↑
                   </button>
-                  <button type="button" onClick={() => move(i, 1)} disabled={i === picked.length - 1} aria-label="Move down" className="rounded border border-slate-300 px-2 py-0.5 hover:bg-slate-100 disabled:opacity-40">
+                  <button type="button" onClick={() => move(i, 1)} disabled={i === picked.length - 1} aria-label="Move down" className="rounded border border-ink-200 px-2 py-0.5 hover:bg-white/70 disabled:opacity-40">
                     ↓
                   </button>
-                  <button type="button" onClick={() => remove(x.id)} aria-label="Remove" className="rounded border border-slate-300 px-2 py-0.5 hover:bg-slate-100">
+                  <button type="button" onClick={() => remove(x.id)} aria-label="Remove" className="rounded border border-ink-200 px-2 py-0.5 hover:bg-white/70">
                     ✕
                   </button>
                 </div>
@@ -177,7 +177,7 @@ export default function ExamBuilder({
               }}
               onKeyDown={noEnter}
               placeholder="Search question text"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-full rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
             />
             <input
               value={subject}
@@ -187,16 +187,16 @@ export default function ExamBuilder({
               }}
               onKeyDown={noEnter}
               placeholder="Subject"
-              className="w-36 shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-36 shrink-0 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
             />
           </div>
-          {loadError && <p className="mb-2 text-sm text-red-600">{loadError}</p>}
+          {loadError && <p className="mb-2 text-sm text-danger-600">{loadError}</p>}
           <ul className="space-y-2">
             {results.map((x) => (
-              <li key={x.id} className="flex items-start gap-2 rounded-lg border border-slate-200 p-2 text-sm">
+              <li key={x.id} className="flex items-start gap-2 rounded-xl border border-ink-200 p-2 text-sm">
                 <div className="min-w-0 flex-1">
                   <div>{clip(x.body, 110)}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-ink-500">
                     {x.subject}
                     {x.topic ? ` · ${x.topic}` : ""} · {TYPE[x.type]} · +{x.marks}/−{x.negativeMarks}
                   </div>
@@ -205,17 +205,17 @@ export default function ExamBuilder({
                   type="button"
                   onClick={() => add(x)}
                   disabled={pickedIds.has(x.id)}
-                  className="shrink-0 rounded-lg border border-slate-300 px-3 py-1 text-xs hover:bg-slate-100 disabled:opacity-40"
+                  className="shrink-0 rounded-xl border border-ink-200 px-3 py-1 text-xs hover:bg-white/70 disabled:opacity-40"
                 >
                   {pickedIds.has(x.id) ? "Added" : "Add"}
                 </button>
               </li>
             ))}
           </ul>
-          {!loading && results.length === 0 && !loadError && <p className="text-sm text-slate-500">No questions match.</p>}
-          {loading && <p className="mt-2 text-sm text-slate-500">Loading…</p>}
+          {!loading && results.length === 0 && !loadError && <p className="text-sm text-ink-500">No questions match.</p>}
+          {loading && <p className="mt-2 text-sm text-ink-500">Loading…</p>}
           {hasMore && !loading && (
-            <button type="button" onClick={() => setPage((p) => p + 1)} className="mt-3 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">
+            <button type="button" onClick={() => setPage((p) => p + 1)} className="mt-3 rounded-xl border border-ink-200 px-3 py-1.5 text-sm hover:bg-white/70">
               Load more ({results.length} of {total})
             </button>
           )}
@@ -226,15 +226,15 @@ export default function ExamBuilder({
         <button
           type="submit"
           disabled={pending || picked.length === 0}
-          className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
         >
           {pending ? "Creating…" : "Create exam (as draft)"}
         </button>
-        <span className="text-xs text-slate-500">You publish it from the next screen, once you&apos;ve checked it.</span>
+        <span className="text-xs text-ink-500">You publish it from the next screen, once you&apos;ve checked it.</span>
       </div>
 
       {err && (
-        <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">
           <div>{err.message}</div>
           {lines.length > 0 && (
             <ul className="mt-1 list-disc pl-5 text-xs">

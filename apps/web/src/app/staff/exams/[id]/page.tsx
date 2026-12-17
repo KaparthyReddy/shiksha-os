@@ -29,11 +29,11 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <Link href="/staff/exams" className="text-sm text-slate-500 hover:underline">
+          <Link href="/staff/exams" className="text-sm text-ink-500 hover:underline">
             ← Exams
           </Link>
-          <h1 className="mt-1 text-xl font-semibold">{exam.title}</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{exam.title}</h1>
+          <p className="text-sm text-ink-500">
             {audience} · {exam.shuffle ? "shuffled" : "fixed order"}
           </p>
         </div>
@@ -53,7 +53,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
 
       {!exam.resultsReleased && (
         <Card title="Results are hidden from students">
-          <p className="mb-3 text-sm text-slate-600">
+          <p className="mb-3 text-sm text-ink-600">
             Students who submit see a confirmation but no score, and the exam stays out of their report cards, until you release it.
           </p>
           <ActionForm action={releaseResultsAction} submitLabel="Release results" inline confirm="Release the results to students? They will see their scores right away.">
@@ -92,21 +92,21 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
             </ActionForm>
           )}
           {exam.status !== "draft" && (
-            <Link href={`/staff/exams/${exam.id}/results`} className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">
+            <Link href={`/staff/exams/${exam.id}/results`} className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">
               View results
             </Link>
           )}
         </div>
         {exam.status === "draft" && (
-          <p className="mt-3 text-xs text-slate-500">Drafts are invisible to students. Publishing opens the exam to its audience.</p>
+          <p className="mt-3 text-xs text-ink-500">Drafts are invisible to students. Publishing opens the exam to its audience.</p>
         )}
       </Card>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">Questions and answer key</h2>
+        <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">Questions and answer key</h2>
         {exam.questions.map((q, i) => (
           <Card key={q.id}>
-            <div className="flex justify-between gap-3 text-xs text-slate-500">
+            <div className="flex justify-between gap-3 text-xs text-ink-500">
               <span>
                 Q{i + 1} · {q.subject} · {TYPE[q.type]}
               </span>
@@ -117,14 +117,14 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
             <p className="mt-2 whitespace-pre-wrap">{q.body}</p>
             {q.type === "numeric" ? (
               <p className="mt-2 text-sm">
-                Answer: <b className="text-emerald-700">{q.correct[0]}</b>
+                Answer: <b className="text-success-600">{q.correct[0]}</b>
               </p>
             ) : (
               <ul className="mt-2 space-y-1 text-sm">
                 {(q.options ?? []).map((o, j) => {
                   const right = q.correct.includes(o.id);
                   return (
-                    <li key={o.id} className={right ? "font-medium text-emerald-700" : "text-slate-600"}>
+                    <li key={o.id} className={right ? "font-medium text-success-600" : "text-ink-600"}>
                       {String.fromCharCode(65 + j)}. {o.text}
                       {right ? " ✓" : ""}
                     </li>

@@ -21,11 +21,11 @@ export default async function BatchAnalyticsPage({ params }: { params: Promise<{
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/staff/analytics" className="text-sm text-slate-500 hover:underline">
+        <Link href="/staff/analytics" className="text-sm text-ink-500 hover:underline">
           ← Analytics
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">{data.batch.name}</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{data.batch.name}</h1>
+        <p className="text-sm text-ink-500">
           {flagged} of {data.students.length} students need attention (attendance under {data.thresholds.attendance}% or exam average under {data.thresholds.exam}%).
         </p>
       </div>
@@ -33,13 +33,13 @@ export default async function BatchAnalyticsPage({ params }: { params: Promise<{
       <Table head={["Roll no.", "Student", "Attendance", "Exam average", ""]}>
         {data.students.length === 0 && (
           <tr>
-            <td colSpan={5} className="px-4 py-6 text-slate-500">
+            <td colSpan={5} className="px-4 py-6 text-ink-500">
               No students are enrolled in this batch.
             </td>
           </tr>
         )}
         {data.students.map((s) => (
-          <tr key={s.studentId} className={s.attention ? "bg-red-50/50" : ""}>
+          <tr key={s.studentId} className={s.attention ? "bg-danger-600/5" : ""}>
             <td className="px-4 py-3">{s.rollNo}</td>
             <td className="px-4 py-3 font-medium">
               <Link href={`/staff/analytics/students/${s.studentId}`} className="hover:underline">

@@ -26,11 +26,11 @@ export default async function StudentAnalyticsPage({ params }: { params: Promise
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/staff/analytics" className="text-sm text-slate-500 hover:underline">
+        <Link href="/staff/analytics" className="text-sm text-ink-500 hover:underline">
           ← Analytics
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">{card.studentName}</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{card.studentName}</h1>
+        <p className="text-sm text-ink-500">
           {card.rollNo} · {card.batches.join(", ") || "No batch"}
         </p>
       </div>
@@ -45,7 +45,7 @@ export default async function StudentAnalyticsPage({ params }: { params: Promise
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Exams, oldest first">
           <div className="space-y-3">
-            {card.exams.length === 0 && <p className="text-sm text-slate-500">No released exam results yet.</p>}
+            {card.exams.length === 0 && <p className="text-sm text-ink-500">No released exam results yet.</p>}
             {card.exams.map((e) => {
               const p = pct(e.score, e.maxScore);
               return (
@@ -62,7 +62,7 @@ export default async function StudentAnalyticsPage({ params }: { params: Promise
         </Card>
         <Card title="Subjects">
           <div className="space-y-3">
-            {card.subjects.length === 0 && <p className="text-sm text-slate-500">Subject marks appear once results are released.</p>}
+            {card.subjects.length === 0 && <p className="text-sm text-ink-500">Subject marks appear once results are released.</p>}
             {card.subjects.map((s) => {
               const p = pct(s.score, s.maxScore);
               return <Bar key={s.subject} label={s.subject} value={p} text={`${s.score} / ${s.maxScore} (${p}%)`} tone={p < 40 ? "red" : p < 60 ? "amber" : "green"} />;

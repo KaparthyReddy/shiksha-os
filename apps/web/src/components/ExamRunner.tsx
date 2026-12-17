@@ -370,19 +370,19 @@ export default function ExamRunner({ examId }: { examId: string }) {
 
   // ---------- Render ----------
   if (phase === "loading") {
-    return <div className="flex min-h-screen items-center justify-center text-slate-500">Loading your exam…</div>;
+    return <div className="flex min-h-screen items-center justify-center text-ink-500">Loading your exam…</div>;
   }
 
   if (phase === "error") {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <p className="text-slate-700">{message}</p>
+        <div className="max-w-md rounded-2xl glass p-8 text-center shadow-sm">
+          <p className="text-ink-700">{message}</p>
           <div className="mt-6 flex justify-center gap-3">
-            <Link href="/student" className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">
+            <Link href="/student" className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">
               Back to dashboard
             </Link>
-            <Link href="/login" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700">
+            <Link href="/login" className="rounded-xl bg-ink-900 px-4 py-2 text-sm text-white hover:bg-ink-800">
               Sign in
             </Link>
           </div>
@@ -394,11 +394,11 @@ export default function ExamRunner({ examId }: { examId: string }) {
   if (phase === "done" && result && result.released === false) {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="text-xl font-semibold">{result.status === "expired" ? "Time's up" : "Exam submitted"}</h1>
-          <p className="mt-1 text-sm text-slate-500">{payload?.session.title}</p>
-          <p className="mt-6 text-slate-600">Your answers are saved. Your teacher will release the results later.</p>
-          <Link href="/student" className="mt-8 inline-block rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+        <div className="w-full max-w-md rounded-2xl glass p-8 text-center shadow-sm">
+          <h1 className="font-display text-3xl text-ink-950 font-semibold">{result.status === "expired" ? "Time's up" : "Exam submitted"}</h1>
+          <p className="mt-1 text-sm text-ink-500">{payload?.session.title}</p>
+          <p className="mt-6 text-ink-600">Your answers are saved. Your teacher will release the results later.</p>
+          <Link href="/student" className="mt-8 inline-block rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800">
             Back to dashboard
           </Link>
         </div>
@@ -408,19 +408,19 @@ export default function ExamRunner({ examId }: { examId: string }) {
   if (phase === "done" && result) {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="text-xl font-semibold">{result.status === "expired" ? "Time's up" : "Exam submitted"}</h1>
-          <p className="mt-1 text-sm text-slate-500">{payload?.session.title}</p>
+        <div className="w-full max-w-md rounded-2xl glass p-8 text-center shadow-sm">
+          <h1 className="font-display text-3xl text-ink-950 font-semibold">{result.status === "expired" ? "Time's up" : "Exam submitted"}</h1>
+          <p className="mt-1 text-sm text-ink-500">{payload?.session.title}</p>
           <div className="mt-6 text-5xl font-semibold">
             {result.total}
-            <span className="text-xl font-normal text-slate-400"> / {result.maxScore}</span>
+            <span className="text-xl font-normal text-ink-500"> / {result.maxScore}</span>
           </div>
           <div className="mt-6 grid grid-cols-3 gap-3 text-sm">
-            <div className="rounded-lg bg-emerald-50 p-3"><div className="text-lg font-semibold text-emerald-700">{result.correct}</div>correct</div>
-            <div className="rounded-lg bg-red-50 p-3"><div className="text-lg font-semibold text-red-700">{result.wrong}</div>wrong</div>
-            <div className="rounded-lg bg-slate-100 p-3"><div className="text-lg font-semibold">{result.unanswered}</div>skipped</div>
+            <div className="rounded-xl bg-aqua-100/60 p-3"><div className="text-lg font-semibold text-success-600">{result.correct}</div>correct</div>
+            <div className="rounded-xl bg-danger-600/10 p-3"><div className="text-lg font-semibold text-danger-600">{result.wrong}</div>wrong</div>
+            <div className="rounded-xl bg-ink-100 p-3"><div className="text-lg font-semibold">{result.unanswered}</div>skipped</div>
           </div>
-          <Link href="/student" className="mt-8 inline-block rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+          <Link href="/student" className="mt-8 inline-block rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800">
             Back to dashboard
           </Link>
         </div>
@@ -438,51 +438,51 @@ export default function ExamRunner({ examId }: { examId: string }) {
 
   const paletteClass = (x: PayloadQuestion, i: number) => {
     const a = answers[x.id];
-    let c = "border-slate-300 bg-white text-slate-700";
-    if (a?.marked) c = "border-purple-500 bg-purple-500 text-white";
-    else if (isAnswered(a?.response)) c = "border-emerald-500 bg-emerald-500 text-white";
-    else if (visited[x.id]) c = "border-red-300 bg-red-50 text-red-700";
-    return `${c} ${i === index ? "ring-2 ring-indigo-500 ring-offset-1" : ""}`;
+    let c = "border-ink-200 bg-white/80 text-ink-700";
+    if (a?.marked) c = "border-ink-600 bg-ink-600 text-white";
+    else if (isAnswered(a?.response)) c = "border-success-600 bg-success-600 text-white";
+    else if (visited[x.id]) c = "border-danger-600/30 bg-danger-600/10 text-danger-600";
+    return `${c} ${i === index ? "ring-2 ring-aqua-400 ring-offset-1" : ""}`;
   };
 
   const syncBadge = {
-    saved: ["bg-emerald-100 text-emerald-800", "All answers saved"],
-    saving: ["bg-sky-100 text-sky-800", "Saving…"],
-    offline: ["bg-amber-100 text-amber-900", `Offline · ${pending} answer${pending === 1 ? "" : "s"} kept on this device`],
-    error: ["bg-red-100 text-red-800", "Couldn't save · retrying"],
+    saved: ["bg-aqua-100 text-aqua-700", "All answers saved"],
+    saving: ["bg-iris-300/30 text-ink-700", "Saving…"],
+    offline: ["bg-marigold-300/40 text-marigold-700", `Offline · ${pending} answer${pending === 1 ? "" : "s"} kept on this device`],
+    error: ["bg-danger-600/10 text-danger-600", "Couldn't save · retrying"],
   }[sync];
 
-  const input = "h-5 w-5 shrink-0 accent-indigo-600";
+  const input = "h-5 w-5 shrink-0 accent-ink-900";
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3">
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-10 backdrop-blur-md flex items-center justify-between gap-4 border-b border-ink-200 bg-white/80 px-4 py-3">
         <div className="min-w-0">
           <div className="truncate font-semibold">{payload.session.title}</div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-ink-500">
             Question {index + 1} of {questions.length} · {q.subject}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <span className={`hidden rounded-full px-3 py-1 text-xs sm:inline ${syncBadge[0]}`}>{syncBadge[1]}</span>
-          <div className={`rounded-lg px-3 py-1.5 font-mono text-lg font-semibold ${low ? "bg-red-100 text-red-700" : "bg-slate-100"}`}>
+          <div className={`rounded-xl px-3 py-1.5 font-mono text-lg font-semibold ${low ? "bg-danger-600/10 text-danger-600" : "bg-ink-100"}`}>
             {fmt(remainingMs ?? 0)}
           </div>
         </div>
       </header>
 
       {authLost && (
-        <div className="bg-amber-100 px-4 py-2 text-sm text-amber-900">
+        <div className="bg-marigold-300/40 px-4 py-2 text-sm text-marigold-700">
           Your sign-in expired. Your answers are safe on this device.{" "}
           <a href="/login" target="_blank" rel="noreferrer" className="font-medium underline">Sign in again in a new tab</a>, then come back here.
         </div>
       )}
-      {submitNote && <div className="bg-amber-100 px-4 py-2 text-sm text-amber-900">{submitNote}</div>}
+      {submitNote && <div className="bg-marigold-300/40 px-4 py-2 text-sm text-marigold-700">{submitNote}</div>}
       <div className={`px-4 py-1.5 text-center text-xs sm:hidden ${syncBadge[0]}`}>{syncBadge[1]}</div>
 
       <main className="mx-auto grid max-w-6xl gap-6 p-4 lg:grid-cols-[1fr_280px]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+        <section className="rounded-2xl glass p-6">
+          <div className="flex items-center justify-between text-xs text-ink-500">
             <span>Question {index + 1}</span>
             <span>+{q.marks} / −{q.negativeMarks}</span>
           </div>
@@ -495,7 +495,7 @@ export default function ExamRunner({ examId }: { examId: string }) {
                 value={typeof cur?.response === "string" || typeof cur?.response === "number" ? String(cur.response) : ""}
                 onChange={(e) => setAnswer(q, e.target.value.trim() === "" ? null : e.target.value)}
                 placeholder="Type your numeric answer"
-                className="w-full max-w-xs rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                className="w-full max-w-xs rounded-xl border border-ink-200 px-3 py-2 outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
               />
             ) : (
               q.options?.map((o, i) => {
@@ -503,7 +503,7 @@ export default function ExamRunner({ examId }: { examId: string }) {
                 return (
                   <label
                     key={o.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${picked ? "border-indigo-500 bg-indigo-50" : "border-slate-200 hover:bg-slate-50"}`}
+                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3 ${picked ? "border-aqua-400 bg-aqua-100/60" : "border-ink-200 hover:bg-white/60"}`}
                   >
                     <input
                       type={q.type === "multi_choice" ? "checkbox" : "radio"}
@@ -512,68 +512,68 @@ export default function ExamRunner({ examId }: { examId: string }) {
                       onChange={() => choose(q, o.id)}
                       className={input}
                     />
-                    <span><span className="mr-2 font-medium text-slate-500">{String.fromCharCode(65 + i)}.</span>{o.text}</span>
+                    <span><span className="mr-2 font-medium text-ink-500">{String.fromCharCode(65 + i)}.</span>{o.text}</span>
                   </label>
                 );
               })
             )}
-            {q.type === "multi_choice" && <p className="text-xs text-slate-500">Select all that apply.</p>}
+            {q.type === "multi_choice" && <p className="text-xs text-ink-500">Select all that apply.</p>}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-ink-100 pt-4">
             <button onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 disabled:opacity-40">Previous</button>
+              className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70 disabled:opacity-40">Previous</button>
             <button onClick={() => setAnswer(q, null)}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Clear</button>
+              className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Clear</button>
             <button onClick={() => setAnswer(q, cur?.response ?? null, !cur?.marked)}
-              className={`rounded-lg border px-4 py-2 text-sm ${cur?.marked ? "border-purple-500 bg-purple-100 text-purple-800" : "border-slate-300 hover:bg-slate-100"}`}>
+              className={`rounded-xl border px-4 py-2 text-sm ${cur?.marked ? "border-ink-600 bg-iris-300/30 text-ink-700" : "border-ink-200 hover:bg-white/70"}`}>
               {cur?.marked ? "Unmark review" : "Mark for review"}
             </button>
             <button onClick={() => setIndex((i) => Math.min(questions.length - 1, i + 1))} disabled={index === questions.length - 1}
-              className="ml-auto rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-40">Save &amp; Next</button>
+              className="ml-auto rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-40">Save &amp; Next</button>
           </div>
         </section>
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="rounded-2xl glass p-4">
             <div className="grid grid-cols-5 gap-2">
               {questions.map((x, i) => (
                 <button key={x.id} onClick={() => setIndex(i)}
-                  className={`h-9 rounded-lg border text-sm font-medium ${paletteClass(x, i)}`}>{i + 1}</button>
+                  className={`h-9 rounded-xl border text-sm font-medium ${paletteClass(x, i)}`}>{i + 1}</button>
               ))}
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
-              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded bg-emerald-500" />Answered</span>
-              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded bg-purple-500" />Marked</span>
-              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded border border-red-300 bg-red-50" />Not answered</span>
-              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded border border-slate-300 bg-white" />Not visited</span>
+            <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-ink-600">
+              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded bg-success-600" />Answered</span>
+              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded bg-ink-600" />Marked</span>
+              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded border border-danger-600/30 bg-danger-600/10" />Not answered</span>
+              <span><i className="mr-1 inline-block h-2.5 w-2.5 rounded border border-ink-200 bg-white/80" />Not visited</span>
             </div>
           </div>
           <button onClick={() => setConfirming(true)}
-            className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800">Submit exam</button>
+            className="w-full rounded-2xl bg-ink-900 px-4 py-3 text-sm font-medium text-white hover:bg-ink-800">Submit exam</button>
         </aside>
       </main>
 
       {confirming && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+          <div className="w-full max-w-sm rounded-2xl bg-pearl p-6 shadow-xl">
             <h2 className="text-lg font-semibold">Submit your exam?</h2>
-            <ul className="mt-3 space-y-1 text-sm text-slate-600">
+            <ul className="mt-3 space-y-1 text-sm text-ink-600">
               <li>Answered: <b>{answeredCount}</b> of {questions.length}</li>
               <li>Not answered: <b>{questions.length - answeredCount}</b></li>
               <li>Marked for review: <b>{markedCount}</b></li>
             </ul>
-            {pending > 0 && <p className="mt-3 text-xs text-amber-700">{pending} answer(s) still syncing. We'll send them first.</p>}
+            {pending > 0 && <p className="mt-3 text-xs text-marigold-700">{pending} answer(s) still syncing. We'll send them first.</p>}
             <div className="mt-6 flex justify-end gap-2">
-              <button onClick={() => setConfirming(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Keep working</button>
-              <button onClick={() => void submit()} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">Submit</button>
+              <button onClick={() => setConfirming(false)} className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Keep working</button>
+              <button onClick={() => void submit()} className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800">Submit</button>
             </div>
           </div>
         </div>
       )}
 
       {phase === "submitting" && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-white/70 text-slate-700">Submitting your answers…</div>
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-white/70 text-ink-700">Submitting your answers…</div>
       )}
     </div>
   );

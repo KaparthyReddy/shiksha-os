@@ -11,8 +11,8 @@ export default async function StudentPlacements() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Placements</h1>
-      {drives.length === 0 && <p className="text-sm text-slate-500">No drives right now.</p>}
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Placements</h1>
+      {drives.length === 0 && <p className="text-sm text-ink-500">No drives right now.</p>}
 
       {drives.map((d) => (
         <Card key={d.id}>
@@ -21,7 +21,7 @@ export default async function StudentPlacements() {
               <div className="font-semibold">
                 {d.companyName}: {d.title}
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-ink-500">
                 {[d.packageText, d.location].filter(Boolean).join(" · ") || "Details to follow"} · apply by {fmtDateTime(d.deadlineAt)}
               </div>
             </div>
@@ -38,10 +38,10 @@ export default async function StudentPlacements() {
             )}
           </div>
 
-          {d.description && <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">{d.description}</p>}
+          {d.description && <p className="mt-3 whitespace-pre-wrap text-sm text-ink-700">{d.description}</p>}
 
           {(d.minPercentage !== null || d.minAttendance !== null) && (
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-ink-500">
               Requirements:{" "}
               {[d.minPercentage !== null ? `exam average ${d.minPercentage}%` : null, d.minAttendance !== null ? `attendance ${d.minAttendance}%` : null]
                 .filter(Boolean)
@@ -51,7 +51,7 @@ export default async function StudentPlacements() {
           )}
 
           {!d.application && d.open && !d.eligible && (
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-red-700">
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-danger-600">
               {d.reasons.map((r) => (
                 <li key={r}>{r}</li>
               ))}

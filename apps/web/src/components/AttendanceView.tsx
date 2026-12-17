@@ -21,9 +21,9 @@ export default async function AttendanceView({ batchId, date }: { batchId?: stri
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Attendance</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Attendance</h1>
 
-      <form method="get" className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
+      <form method="get" className="flex flex-wrap items-end gap-3 rounded-2xl glass p-4">
         <label className="block text-sm font-medium">
           Batch
           <select name="batchId" defaultValue={selected?.id ?? ""} required className={`${inputClass} min-w-64`}>
@@ -41,26 +41,26 @@ export default async function AttendanceView({ batchId, date }: { batchId?: stri
           Date
           <input type="date" name="date" defaultValue={day} max={today} required className={inputClass} />
         </label>
-        <button className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">Load register</button>
+        <button className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800">Load register</button>
       </form>
 
-      {!selected && <p className="text-sm text-slate-500">Choose a batch and a date to mark or review attendance.</p>}
+      {!selected && <p className="text-sm text-ink-500">Choose a batch and a date to mark or review attendance.</p>}
 
       {selected && (
         <>
           <section className="space-y-3">
-            <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">
+            <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">
               {selected.name} · {day}
             </h2>
             <AttendanceRegister key={`${selected.id}-${day}`} batchId={selected.id} date={day} rows={roster} />
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">Batch summary (all dates)</h2>
+            <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">Batch summary (all dates)</h2>
             <Table head={["Roll no.", "Name", "Present", "Late", "Absent", "Excused", "Attendance"]}>
               {summary.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-6 text-slate-500">
+                  <td colSpan={7} className="px-4 py-6 text-ink-500">
                     No students enrolled.
                   </td>
                 </tr>
@@ -75,7 +75,7 @@ export default async function AttendanceView({ batchId, date }: { batchId?: stri
                   <td className="px-4 py-3">{s.excused}</td>
                   <td className="px-4 py-3">
                     {s.percentage === null ? (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-ink-500">—</span>
                     ) : (
                       <Badge tone={s.belowThreshold ? "red" : "green"}>{s.percentage}%</Badge>
                     )}
@@ -83,7 +83,7 @@ export default async function AttendanceView({ batchId, date }: { batchId?: stri
                 </tr>
               ))}
             </Table>
-            <p className="text-xs text-slate-500">Late counts as attended. Excused days are left out. Below 75% is flagged.</p>
+            <p className="text-xs text-ink-500">Late counts as attended. Excused days are left out. Below 75% is flagged.</p>
           </section>
         </>
       )}

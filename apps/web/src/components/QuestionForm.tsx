@@ -128,12 +128,12 @@ export default function QuestionForm({
             placeholder="9.8"
             className={`${inputClass} max-w-xs`}
           />
-          <span className="mt-1 block text-xs font-normal text-slate-500">Students&apos; answers match within a tiny tolerance.</span>
+          <span className="mt-1 block text-xs font-normal text-ink-500">Students&apos; answers match within a tiny tolerance.</span>
         </label>
       ) : (
         <div>
           <div className="mb-2 text-sm font-medium">
-            Options <span className="font-normal text-slate-500">
+            Options <span className="font-normal text-ink-500">
               ({type === "multi_choice" ? "tick every correct option" : "select the correct option"})
             </span>
           </div>
@@ -149,9 +149,9 @@ export default function QuestionForm({
                     checked={correct.includes(o.key)}
                     onChange={() => toggleCorrect(o.key)}
                     aria-label={`Option ${letter.toUpperCase()} is correct`}
-                    className="h-5 w-5 shrink-0 accent-indigo-600"
+                    className="h-5 w-5 shrink-0 accent-ink-900"
                   />
-                  <span className="w-5 text-sm font-medium text-slate-500">{letter.toUpperCase()}.</span>
+                  <span className="w-5 text-sm font-medium text-ink-500">{letter.toUpperCase()}.</span>
                   <input
                     name={`opt_${letter}`}
                     value={o.text}
@@ -163,7 +163,7 @@ export default function QuestionForm({
                     type="button"
                     onClick={() => removeOption(o.key)}
                     disabled={options.length <= 2}
-                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs hover:bg-slate-100 disabled:opacity-40"
+                    className="rounded-xl border border-ink-200 px-2.5 py-1.5 text-xs hover:bg-white/70 disabled:opacity-40"
                   >
                     Remove
                   </button>
@@ -172,7 +172,7 @@ export default function QuestionForm({
             })}
           </div>
           {options.length < MAX_OPTIONS && (
-            <button type="button" onClick={addOption} className="mt-2 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">
+            <button type="button" onClick={addOption} className="mt-2 rounded-xl border border-ink-200 px-3 py-1.5 text-sm hover:bg-white/70">
               Add option
             </button>
           )}
@@ -183,14 +183,14 @@ export default function QuestionForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
         >
           {pending ? "Saving…" : submitLabel}
         </button>
       </div>
 
       {err && (
-        <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">
           <div>{err.message}</div>
           {lines.length > 0 && (
             <ul className="mt-1 list-disc pl-5 text-xs">
@@ -201,7 +201,7 @@ export default function QuestionForm({
           )}
         </div>
       )}
-      {state.status === "success" && <div className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{state.message}</div>}
+      {state.status === "success" && <div className="rounded-xl bg-aqua-100/60 px-3 py-2 text-sm text-aqua-700">{state.message}</div>}
     </form>
   );
 }

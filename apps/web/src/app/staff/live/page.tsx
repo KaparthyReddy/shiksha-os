@@ -13,11 +13,11 @@ export default async function LiveClassesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Live classes</h1>
+      <h1 className="font-display text-3xl text-ink-950 font-semibold">Live classes</h1>
 
       <Card title="Schedule a class">
         {batches.length === 0 ? (
-          <p className="text-sm text-slate-500">You aren&apos;t assigned to any batch yet. An admin can assign you from the batch page.</p>
+          <p className="text-sm text-ink-500">You aren&apos;t assigned to any batch yet. An admin can assign you from the batch page.</p>
         ) : (
           <ActionForm action={createLiveClassAction} submitLabel="Schedule class" className="grid gap-4 sm:grid-cols-2">
             <Label text="Batch">
@@ -48,7 +48,7 @@ export default async function LiveClassesPage() {
       <Table head={["Class", "Batch", "When", "Duration", "Status", "Joined"]}>
         {classes.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               No classes yet.
             </td>
           </tr>
@@ -60,8 +60,8 @@ export default async function LiveClassesPage() {
                 {c.title}
               </Link>
             </td>
-            <td className="px-4 py-3 text-slate-600">{c.batchName}</td>
-            <td className="px-4 py-3 text-xs text-slate-600">{fmtDateTime(c.scheduledAt)}</td>
+            <td className="px-4 py-3 text-ink-600">{c.batchName}</td>
+            <td className="px-4 py-3 text-xs text-ink-600">{fmtDateTime(c.scheduledAt)}</td>
             <td className="px-4 py-3">{c.durationMinutes} min</td>
             <td className="px-4 py-3">
               <Badge tone={liveTone[c.status]}>{c.status}</Badge>

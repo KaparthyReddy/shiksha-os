@@ -26,10 +26,10 @@ export default async function RevenuePage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/staff/analytics" className="text-sm text-slate-500 hover:underline">
+        <Link href="/staff/analytics" className="text-sm text-ink-500 hover:underline">
           ← Analytics
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">Revenue</h1>
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">Revenue</h1>
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -43,7 +43,7 @@ export default async function RevenuePage() {
         <div className="space-y-4">
           {data.months.map((m) => (
             <div key={m.month} className="grid gap-1 sm:grid-cols-[90px_1fr] sm:items-center sm:gap-4">
-              <div className="text-sm text-slate-600">{monthName(m.month)}</div>
+              <div className="text-sm text-ink-600">{monthName(m.month)}</div>
               <div className="space-y-1">
                 <Bar label="Invoiced" value={m.invoicedPaise} max={max} text={inr(m.invoicedPaise)} />
                 <Bar label="Collected" value={m.collectedPaise} max={max} text={inr(m.collectedPaise)} tone="green" />
@@ -52,7 +52,7 @@ export default async function RevenuePage() {
           ))}
         </div>
       </Card>
-      <p className="text-xs text-slate-500">Months follow the institute&apos;s timezone. Voided invoices are left out.</p>
+      <p className="text-xs text-ink-500">Months follow the institute&apos;s timezone. Voided invoices are left out.</p>
     </div>
   );
 }

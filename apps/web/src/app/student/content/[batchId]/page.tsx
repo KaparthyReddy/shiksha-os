@@ -23,23 +23,23 @@ export default async function StudentBatchContent({ params }: { params: Promise<
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">{content.batch.name}</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="font-display text-3xl text-ink-950 font-semibold">{content.batch.name}</h1>
+        <p className="text-sm text-ink-500">
           {done} of {all.length} lessons done
         </p>
       </div>
 
-      {content.chapters.length === 0 && <p className="text-sm text-slate-500">Nothing has been added yet.</p>}
+      {content.chapters.length === 0 && <p className="text-sm text-ink-500">Nothing has been added yet.</p>}
 
       {content.chapters.map((ch) => (
         <Card key={ch.id} title={ch.title}>
-          <div className="divide-y divide-slate-100">
-            {ch.lessons.length === 0 && <p className="py-2 text-sm text-slate-500">No lessons in this chapter yet.</p>}
+          <div className="divide-y divide-ink-900/5">
+            {ch.lessons.length === 0 && <p className="py-2 text-sm text-ink-500">No lessons in this chapter yet.</p>}
             {ch.lessons.map((l) => (
-              <Link key={l.id} href={`/learn/${l.id}`} className="flex items-center justify-between gap-3 py-3 text-sm hover:bg-slate-50">
+              <Link key={l.id} href={`/learn/${l.id}`} className="flex items-center justify-between gap-3 py-3 text-sm hover:bg-white/60">
                 <div className="min-w-0">
                   <div className="font-medium">{l.title}</div>
-                  {l.description && <div className="truncate text-xs text-slate-500">{l.description}</div>}
+                  {l.description && <div className="truncate text-xs text-ink-500">{l.description}</div>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <Badge>{KIND[l.kind]}</Badge>

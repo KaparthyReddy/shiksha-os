@@ -25,19 +25,19 @@ export default async function StudentsPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">Students</h1>
+        <h1 className="font-display text-3xl text-ink-950 font-semibold">Students</h1>
         <form method="get" className="flex gap-2">
           <input
             name="q"
             defaultValue={q}
             placeholder="Search name, email or roll no."
-            className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            className="w-64 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
           />
-          <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Search</button>
+          <button className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Search</button>
         </form>
       </div>
 
-      <details className="rounded-xl border border-slate-200 bg-white p-4">
+      <details className="rounded-2xl glass p-4">
         <summary className="cursor-pointer text-sm font-medium">Add a student</summary>
         <div className="mt-4">
           <ActionForm action={createStudentAction} submitLabel="Create student" className="grid gap-4 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export default async function StudentsPage({
       <Table head={["Name", "Roll no.", "Email", "Guardian", "Status"]}>
         {list.items.length === 0 && (
           <tr>
-            <td colSpan={5} className="px-4 py-6 text-slate-500">
+            <td colSpan={5} className="px-4 py-6 text-ink-500">
               No students found.
             </td>
           </tr>
@@ -86,8 +86,8 @@ export default async function StudentsPage({
               </Link>
             </td>
             <td className="px-4 py-3">{s.rollNo}</td>
-            <td className="px-4 py-3 text-slate-600">{s.email}</td>
-            <td className="px-4 py-3 text-slate-600">{s.guardianName ?? "—"}</td>
+            <td className="px-4 py-3 text-ink-600">{s.email}</td>
+            <td className="px-4 py-3 text-ink-600">{s.guardianName ?? "—"}</td>
             <td className="px-4 py-3">
               <Badge tone={s.isActive ? "green" : "red"}>{s.isActive ? "Active" : "Deactivated"}</Badge>
             </td>

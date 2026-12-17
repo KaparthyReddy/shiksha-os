@@ -31,10 +31,10 @@ export default async function LoansPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/library" className="text-sm text-slate-500 hover:underline">
+        <Link href="/admin/library" className="text-sm text-ink-500 hover:underline">
           ← Library
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">Loans</h1>
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">Loans</h1>
       </div>
 
       <form method="get" className="flex flex-wrap gap-2">
@@ -42,22 +42,22 @@ export default async function LoansPage({
           name="q"
           defaultValue={q}
           placeholder="Book, student or roll number"
-          className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          className="w-64 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
         />
-        <select name="status" defaultValue={status ?? ""} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <select name="status" defaultValue={status ?? ""} className="rounded-xl border border-ink-200 px-3 py-2 text-sm">
           {STATUSES.map(([v, label]) => (
             <option key={v} value={v}>
               {label}
             </option>
           ))}
         </select>
-        <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Filter</button>
+        <button className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Filter</button>
       </form>
 
       <Table head={["Book", "Student", "Issued", "Due", "Status", "Fine", ""]}>
         {list.items.length === 0 && (
           <tr>
-            <td colSpan={7} className="px-4 py-6 text-slate-500">
+            <td colSpan={7} className="px-4 py-6 text-ink-500">
               No loans found.
             </td>
           </tr>
@@ -67,16 +67,16 @@ export default async function LoansPage({
             <td className="px-4 py-3 font-medium">{l.bookTitle}</td>
             <td className="px-4 py-3">
               {l.studentName}
-              <div className="text-xs text-slate-500">{l.rollNo}</div>
+              <div className="text-xs text-ink-500">{l.rollNo}</div>
             </td>
-            <td className="px-4 py-3 text-xs text-slate-600">{fmtDateTime(l.issuedAt)}</td>
-            <td className="px-4 py-3 text-xs text-slate-600">{l.dueOn}</td>
+            <td className="px-4 py-3 text-xs text-ink-600">{fmtDateTime(l.issuedAt)}</td>
+            <td className="px-4 py-3 text-xs text-ink-600">{l.dueOn}</td>
             <td className="px-4 py-3">
               {l.returnedAt ? <Badge tone="green">Returned</Badge> : l.overdue ? <Badge tone="red">Overdue</Badge> : <Badge tone="amber">On loan</Badge>}
             </td>
             <td className="px-4 py-3">
               {l.accruedFinePaise > 0 ? (
-                <span className={l.fineCollectedAt ? "text-slate-500" : "text-red-700"}>
+                <span className={l.fineCollectedAt ? "text-ink-500" : "text-danger-600"}>
                   {inr(l.accruedFinePaise)}
                   {l.fineCollectedAt ? " (collected)" : l.returnedAt ? "" : " so far"}
                 </span>

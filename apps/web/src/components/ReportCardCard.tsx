@@ -39,19 +39,19 @@ export default function ReportCardCard({ studentId }: { studentId: string }) {
           <textarea name="remark" maxLength={300} rows={3} value={remark} onChange={(e) => setRemark(e.target.value)} className={inputClass} />
         </label>
         <div className="flex flex-wrap items-center gap-2">
-          <button className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">Download PDF</button>
+          <button className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800">Download PDF</button>
           <button
             type="button"
             onClick={() => void suggest()}
             disabled={busy}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 disabled:opacity-60"
+            className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70 disabled:opacity-60"
           >
             {busy ? "Writing…" : "Suggest a remark (AI)"}
           </button>
         </div>
-        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+        {error && <p className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">{error}</p>}
       </form>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="mt-2 text-xs text-ink-500">
         Includes released exam results, subject-wise marks and attendance. A suggested remark is only a starting point: read it and edit it before downloading.
       </p>
     </Card>

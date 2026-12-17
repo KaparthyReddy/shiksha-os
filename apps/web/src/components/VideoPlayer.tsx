@@ -65,7 +65,7 @@ export default function VideoPlayer({
         controls
         preload="metadata"
         playsInline
-        className="w-full rounded-xl bg-black"
+        className="w-full rounded-2xl bg-black"
         onLoadedMetadata={(e) => {
           const v = e.currentTarget;
           // Resume where the student stopped, unless they were practically at the end.
@@ -74,7 +74,7 @@ export default function VideoPlayer({
         onPause={() => report()}
         onEnded={() => report()}
       />
-      {track && <p className="mt-1 text-xs text-slate-500">{status ?? "Your progress is saved as you watch."}</p>}
+      {track && <p className="mt-1 text-xs text-ink-500">{status ?? "Your progress is saved as you watch."}</p>}
     </div>
   );
 }

@@ -7,9 +7,9 @@ type Action = (prev: FormState, formData: FormData) => Promise<FormState>;
 type Variant = "primary" | "danger" | "plain";
 
 const button: Record<Variant, string> = {
-  primary: "bg-indigo-600 text-white hover:bg-indigo-700",
-  danger: "bg-red-600 text-white hover:bg-red-700",
-  plain: "border border-slate-300 hover:bg-slate-100",
+  primary: "bg-ink-900 text-white hover:bg-ink-800",
+  danger: "bg-danger-600 text-white hover:brightness-110",
+  plain: "border border-ink-200 hover:bg-white/70",
 };
 
 /**
@@ -56,7 +56,7 @@ export default function ActionForm({
     <button
       type="submit"
       disabled={pending}
-      className={`rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-60 ${button[variant]}`}
+      className={`rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60 ${button[variant]}`}
     >
       {pending ? "Working…" : submitLabel}
     </button>
@@ -69,7 +69,7 @@ export default function ActionForm({
       <form ref={ref} onSubmit={onSubmit} className="inline-flex items-center gap-2">
         {children}
         {submit}
-        {err && <span className="text-xs text-red-600">{err.message}</span>}
+        {err && <span className="text-xs text-danger-600">{err.message}</span>}
       </form>
     );
   }
@@ -81,7 +81,7 @@ export default function ActionForm({
       <div className={className}>{children}</div>
       <div className="mt-4">{submit}</div>
       {err && (
-        <div className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="mt-3 rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">
           <div>{err.message}</div>
           {lines.length > 0 && (
             <ul className="mt-1 list-disc pl-5 text-xs">
@@ -93,11 +93,11 @@ export default function ActionForm({
         </div>
       )}
       {state.status === "success" && (
-        <div className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <div className="mt-3 rounded-xl bg-aqua-100/60 px-3 py-2 text-sm text-aqua-700">
           <div>{state.message}</div>
           {state.secret && (
-            <div className="mt-2 rounded-lg border border-emerald-200 bg-white p-3">
-              <div className="text-xs text-slate-500">{state.secret.label}</div>
+            <div className="mt-2 rounded-xl border border-aqua-300 bg-white/80 p-3">
+              <div className="text-xs text-ink-500">{state.secret.label}</div>
               <div className="mt-1 flex items-center gap-3">
                 <code className="select-all font-mono text-base">{state.secret.value}</code>
                 <button
@@ -108,7 +108,7 @@ export default function ActionForm({
                       .then(() => setCopied(true))
                       .catch(() => undefined);
                   }}
-                  className="rounded border border-slate-300 px-2 py-0.5 text-xs hover:bg-slate-100"
+                  className="rounded border border-ink-200 px-2 py-0.5 text-xs hover:bg-white/70"
                 >
                   {copied ? "Copied" : "Copy"}
                 </button>

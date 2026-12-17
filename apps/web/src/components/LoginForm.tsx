@@ -40,7 +40,7 @@ export default function LoginForm() {
   }
 
   const input =
-    "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
+    "mt-1 w-full rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30";
 
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-4">
@@ -56,12 +56,12 @@ export default function LoginForm() {
         Password
         <input className={input} type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
       </label>
-      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      <div className="text-right text-sm"><a href="/forgot-password" className="text-indigo-600 hover:underline">Forgot password?</a></div>
+      {error && <p className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">{error}</p>}
+      <div className="text-right text-sm"><a href="/forgot-password" className="text-aqua-700 hover:underline">Forgot password?</a></div>
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+        className="w-full rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
       >
         {busy ? "Signing in…" : "Sign in"}
       </button>

@@ -28,21 +28,21 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   return (
     <div className="space-y-6">
       <div>
-        <Link href={back} className="text-sm text-slate-500 hover:underline">
+        <Link href={back} className="text-sm text-ink-500 hover:underline">
           ← {lesson.batchName}
         </Link>
-        <h1 className="mt-1 text-xl font-semibold">{lesson.title}</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="mt-1 font-display text-3xl text-ink-950 font-semibold">{lesson.title}</h1>
+        <p className="text-sm text-ink-500">
           {lesson.chapterTitle} · {KIND[lesson.kind]}
           {lesson.progress?.completed ? " · Done" : lesson.progress ? ` · ${Math.round(lesson.progress.percent)}% watched` : ""}
         </p>
-        {lesson.description && <p className="mt-2 max-w-2xl whitespace-pre-wrap text-sm text-slate-700">{lesson.description}</p>}
+        {lesson.description && <p className="mt-2 max-w-2xl whitespace-pre-wrap text-sm text-ink-700">{lesson.description}</p>}
       </div>
 
       {lesson.kind === "video" && lesson.file && (
         <div className="max-w-3xl">
           <VideoPlayer lessonId={lesson.id} src={lesson.file.url} startAt={lesson.progress?.positionSeconds ?? 0} track={!staff} />
-          <p className="mt-2 text-xs text-slate-500">If the video stops loading after a long break, reload the page for a fresh link.</p>
+          <p className="mt-2 text-xs text-ink-500">If the video stops loading after a long break, reload the page for a fresh link.</p>
         </div>
       )}
 
@@ -51,18 +51,18 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="font-medium">{lesson.file.name}</div>
-              <div className="text-xs text-slate-500">{fmtSize(lesson.file.size)}</div>
+              <div className="text-xs text-ink-500">{fmtSize(lesson.file.size)}</div>
             </div>
             <a
               href={lesson.file.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Open
             </a>
           </div>
-          <p className="mt-3 text-xs text-slate-500">This link works for 30 minutes. Reload the page for a new one.</p>
+          <p className="mt-3 text-xs text-ink-500">This link works for 30 minutes. Reload the page for a new one.</p>
         </Card>
       )}
 
@@ -72,11 +72,11 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
             href={lesson.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="break-all rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
           >
             Open link
           </a>
-          <p className="mt-3 break-all text-xs text-slate-500">{lesson.url}</p>
+          <p className="mt-3 break-all text-xs text-ink-500">{lesson.url}</p>
         </Card>
       )}
 
@@ -88,11 +88,11 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
       {staff && (
         <section className="space-y-3">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-slate-500">Student progress</h2>
+          <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ink-500">Student progress</h2>
           <Table head={["Roll no.", "Student", "Progress", "Status"]}>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-4 py-6 text-slate-500">
+                <td colSpan={4} className="px-4 py-6 text-ink-500">
                   No students are enrolled in this batch.
                 </td>
               </tr>

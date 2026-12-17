@@ -130,22 +130,22 @@ export default function QuestionDrafter() {
           <div className="sm:col-span-2">
             <button
               disabled={busy}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
             >
               {busy ? "Generating…" : "Generate drafts"}
             </button>
-            {busy && <span className="ml-3 text-sm text-slate-500">This can take a minute or two on a laptop.</span>}
+            {busy && <span className="ml-3 text-sm text-ink-500">This can take a minute or two on a laptop.</span>}
           </div>
         </form>
       </Card>
 
-      {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
-      {note && <div className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">{note}</div>}
-      {state.status === "success" && <div className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{state.message}</div>}
+      {error && <div className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">{error}</div>}
+      {note && <div className="rounded-xl bg-ink-100 px-3 py-2 text-sm text-ink-700">{note}</div>}
+      {state.status === "success" && <div className="rounded-xl bg-aqua-100/60 px-3 py-2 text-sm text-aqua-700">{state.message}</div>}
 
       {drafts.length > 0 && (
         <section className="space-y-4">
-          <div className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <div className="rounded-xl bg-marigold-300/25 px-3 py-2 text-sm text-marigold-700">
             <b>The AI can be wrong.</b> Check every question and its marked answer before saving. Edit anything you like. Untick a question to leave it out.
           </div>
 
@@ -153,7 +153,7 @@ export default function QuestionDrafter() {
             <Card key={d.key}>
               <div className="flex items-center justify-between text-sm">
                 <label className="flex items-center gap-2 font-medium">
-                  <input type="checkbox" checked={d.keep} onChange={(e) => patch(d.key, { keep: e.target.checked })} className="h-4 w-4 accent-indigo-600" />
+                  <input type="checkbox" checked={d.keep} onChange={(e) => patch(d.key, { keep: e.target.checked })} className="h-4 w-4 accent-ink-900" />
                   Keep question {n + 1}
                 </label>
               </div>
@@ -174,14 +174,14 @@ export default function QuestionDrafter() {
                       checked={d.correctIndex === i}
                       onChange={() => patch(d.key, { correctIndex: i })}
                       aria-label={`Option ${"ABCD".charAt(i)} is correct`}
-                      className="h-5 w-5 shrink-0 accent-indigo-600"
+                      className="h-5 w-5 shrink-0 accent-ink-900"
                     />
-                    <span className="w-5 text-sm font-medium text-slate-500">{"ABCD".charAt(i)}.</span>
+                    <span className="w-5 text-sm font-medium text-ink-500">{"ABCD".charAt(i)}.</span>
                     <input value={o} onChange={(e) => setOption(d.key, i, e.target.value)} maxLength={300} className={`${inputClass} !mt-0`} />
                   </div>
                 ))}
               </div>
-              {d.explanation && <p className="mt-3 text-xs text-slate-500">The model&apos;s explanation (not saved): {d.explanation}</p>}
+              {d.explanation && <p className="mt-3 text-xs text-ink-500">The model&apos;s explanation (not saved): {d.explanation}</p>}
             </Card>
           ))}
 
@@ -198,16 +198,16 @@ export default function QuestionDrafter() {
               <button
                 onClick={save}
                 disabled={saving}
-                className="rounded-lg bg-slate-900 px-5 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+                className="rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
               >
                 {saving ? "Saving…" : "Save to the question bank"}
               </button>
             </div>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-ink-500">
               They are saved as ordinary single-answer questions under the subject &quot;{meta.subject}&quot;. All the kept ones are saved together, or none are.
             </p>
             {err && (
-              <div className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              <div className="mt-3 rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">
                 <div>{err.message}</div>
                 {lines.length > 0 && (
                   <ul className="mt-1 list-disc pl-5 text-xs">

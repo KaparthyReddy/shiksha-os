@@ -11,22 +11,22 @@ export default async function StudentAnnouncements() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">Announcements</h1>
+        <h1 className="font-display text-3xl text-ink-950 font-semibold">Announcements</h1>
         {data.unread > 0 && (
           <ActionForm action={markAllReadAction} submitLabel={`Mark all ${data.unread} as read`} variant="plain" inline />
         )}
       </div>
 
-      {data.items.length === 0 && <p className="text-sm text-slate-500">No announcements yet.</p>}
+      {data.items.length === 0 && <p className="text-sm text-ink-500">No announcements yet.</p>}
       {data.items.map((a) => (
         <Card key={a.id}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2 font-medium">
-                {!a.read && <span aria-label="Unread" className="inline-block h-2 w-2 rounded-full bg-indigo-600" />}
+                {!a.read && <span aria-label="Unread" className="inline-block h-2 w-2 rounded-full bg-ink-900" />}
                 {a.title}
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-ink-500">
                 {a.authorName ?? "Staff"} · {fmtDateTime(a.createdAt)} · {a.batchName ?? "Everyone"}
               </div>
             </div>
@@ -38,7 +38,7 @@ export default async function StudentAnnouncements() {
               </ActionForm>
             )}
           </div>
-          <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">{a.body}</p>
+          <p className="mt-3 whitespace-pre-wrap text-sm text-ink-700">{a.body}</p>
         </Card>
       ))}
     </div>

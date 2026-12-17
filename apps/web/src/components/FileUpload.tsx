@@ -109,19 +109,19 @@ export default function FileUpload({
       <input ref={hidden} type="hidden" name={name} value={done?.id ?? ""} />
       {busy && (
         <div className="mt-2">
-          <div className="h-1.5 rounded bg-slate-100">
-            <div className="h-1.5 rounded bg-indigo-500" style={{ width: `${progress}%` }} />
+          <div className="h-1.5 rounded bg-ink-100">
+            <div className="h-1.5 rounded aurora-fill" style={{ width: `${progress}%` }} />
           </div>
-          <div className="mt-1 text-xs font-normal text-slate-500">Uploading… {progress}%. Wait for it to finish before saving.</div>
+          <div className="mt-1 text-xs font-normal text-ink-500">Uploading… {progress}%. Wait for it to finish before saving.</div>
         </div>
       )}
       {done && (
-        <div className="mt-1 text-xs font-normal text-emerald-700">
+        <div className="mt-1 text-xs font-normal text-success-600">
           ✓ {done.name} ({fmtSize(done.size)}) is ready.
         </div>
       )}
-      {error && <div className="mt-1 text-xs font-normal text-red-600">{error}</div>}
-      {hint && !done && !busy && !error && <div className="mt-1 text-xs font-normal text-slate-500">{hint}</div>}
+      {error && <div className="mt-1 text-xs font-normal text-danger-600">{error}</div>}
+      {hint && !done && !busy && !error && <div className="mt-1 text-xs font-normal text-ink-500">{hint}</div>}
     </div>
   );
 }

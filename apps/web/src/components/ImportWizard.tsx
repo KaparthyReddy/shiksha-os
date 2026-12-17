@@ -108,7 +108,7 @@ export default function ImportWizard({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <input type="file" accept=".csv,text/csv,text/plain" onChange={onFile} className="text-sm" />
-              {fileName && <span className="text-sm text-slate-500">{fileName}</span>}
+              {fileName && <span className="text-sm text-ink-500">{fileName}</span>}
             </div>
 
             {students && (
@@ -122,14 +122,14 @@ export default function ImportWizard({
                     </option>
                   ))}
                 </select>
-                <span className="mt-1 block text-xs font-normal text-slate-500">
+                <span className="mt-1 block text-xs font-normal text-ink-500">
                   A <code>batch</code> column in the file overrides this for that row.
                 </span>
               </label>
             )}
 
             <details className="text-sm">
-              <summary className="cursor-pointer text-slate-600">Or paste CSV text instead</summary>
+              <summary className="cursor-pointer text-ink-600">Or paste CSV text instead</summary>
               <textarea
                 value={pasted}
                 onChange={(e) => setPasted(e.target.value)}
@@ -141,7 +141,7 @@ export default function ImportWizard({
                 type="button"
                 onClick={() => void onPaste()}
                 disabled={!pasted.trim() || busy !== null}
-                className="mt-2 rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100 disabled:opacity-50"
+                className="mt-2 rounded-xl border border-ink-200 px-3 py-1.5 hover:bg-white/70 disabled:opacity-50"
               >
                 Preview pasted data
               </button>
@@ -150,8 +150,8 @@ export default function ImportWizard({
         </Card>
       )}
 
-      {busy === "preview" && <p className="text-sm text-slate-500">Checking your file…</p>}
-      {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
+      {busy === "preview" && <p className="text-sm text-ink-500">Checking your file…</p>}
+      {error && <div className="rounded-xl bg-danger-600/10 px-3 py-2 text-sm text-danger-600">{error}</div>}
 
       {preview && !result && (
         <Card title="2. Check the preview">
@@ -159,19 +159,19 @@ export default function ImportWizard({
             <Badge tone="green">{preview.summary.valid} ready</Badge>
             <Badge tone={preview.summary.invalid > 0 ? "red" : "slate"}>{preview.summary.invalid} with problems</Badge>
             <label className="ml-auto flex items-center gap-2">
-              <input type="checkbox" checked={onlyProblems} onChange={(e) => setOnlyProblems(e.target.checked)} className="h-4 w-4 accent-indigo-600" />
+              <input type="checkbox" checked={onlyProblems} onChange={(e) => setOnlyProblems(e.target.checked)} className="h-4 w-4 accent-ink-900" />
               Show only problems
             </label>
           </div>
           {preview.ignoredColumns.length > 0 && (
-            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            <p className="mt-2 rounded-xl bg-marigold-300/25 px-3 py-2 text-xs text-marigold-700">
               Ignored columns: {preview.ignoredColumns.join(", ")}
             </p>
           )}
 
-          <div className="mt-3 max-h-96 overflow-auto rounded-lg border border-slate-200">
+          <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-ink-200">
             <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+              <thead className="sticky top-0 bg-white/50 text-left text-xs uppercase tracking-[0.14em] text-ink-500">
                 <tr>
                   <th className="px-3 py-2">Line</th>
                   <th className="px-3 py-2">Name</th>
@@ -181,19 +181,19 @@ export default function ImportWizard({
                   <th className="px-3 py-2">Result</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-900/5">
                 {shown.map((r) => (
-                  <tr key={r.line} className={r.ok ? "" : "bg-red-50/50"}>
-                    <td className="px-3 py-2 text-slate-500">{r.line}</td>
+                  <tr key={r.line} className={r.ok ? "" : "bg-danger-600/5"}>
+                    <td className="px-3 py-2 text-ink-500">{r.line}</td>
                     <td className="px-3 py-2">{r.name || "—"}</td>
-                    <td className="px-3 py-2 text-slate-600">{r.email || "—"}</td>
+                    <td className="px-3 py-2 text-ink-600">{r.email || "—"}</td>
                     <td className="px-3 py-2">{r.ident || "—"}</td>
-                    {students && <td className="px-3 py-2 text-slate-600">{r.batch ?? "—"}</td>}
+                    {students && <td className="px-3 py-2 text-ink-600">{r.batch ?? "—"}</td>}
                     <td className="px-3 py-2">
                       {r.ok ? (
                         <Badge tone="green">Ready</Badge>
                       ) : (
-                        <ul className="list-disc pl-4 text-xs text-red-700">
+                        <ul className="list-disc pl-4 text-xs text-danger-600">
                           {r.errors.map((m) => (
                             <li key={m}>{m}</li>
                           ))}
@@ -204,7 +204,7 @@ export default function ImportWizard({
                 ))}
                 {shown.length === 0 && (
                   <tr>
-                    <td colSpan={students ? 6 : 5} className="px-3 py-4 text-slate-500">
+                    <td colSpan={students ? 6 : 5} className="px-3 py-4 text-ink-500">
                       No rows to show.
                     </td>
                   </tr>
@@ -217,11 +217,11 @@ export default function ImportWizard({
             <button
               onClick={() => void runImport()}
               disabled={busy !== null || preview.summary.valid === 0}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-xl bg-ink-900 px-5 py-2 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
             >
               {busy === "import" ? "Importing…" : `Import ${preview.summary.valid} ${students ? "student(s)" : "faculty member(s)"}`}
             </button>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-ink-500">
               Fix problems in your file and choose it again to re-check. Nothing is saved until you click Import.
             </span>
           </div>
@@ -235,27 +235,27 @@ export default function ImportWizard({
           </p>
 
           {result.created.length > 0 && (
-            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm">
-              <p className="font-medium text-amber-900">Download the temporary passwords now.</p>
-              <p className="mt-1 text-amber-800">
+            <div className="mt-4 rounded-xl border border-marigold-300 bg-marigold-300/25 p-4 text-sm">
+              <p className="font-medium text-marigold-700">Download the temporary passwords now.</p>
+              <p className="mt-1 text-marigold-700">
                 They are shown only here, only once, and are not stored anywhere. Leaving this page loses them.
               </p>
               <a
                 href={csvDataUrl(credentialsCsv)}
                 download={`${kind}-credentials.csv`}
-                className="mt-3 inline-block rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800"
+                className="mt-3 inline-block rounded-xl bg-ink-900 px-4 py-2 font-medium text-white hover:bg-ink-800"
               >
                 Download credentials (CSV)
               </a>
               <details className="mt-3">
-                <summary className="cursor-pointer text-amber-900">Show them on screen</summary>
-                <div className="mt-2 max-h-64 overflow-auto rounded-lg border border-amber-200 bg-white">
+                <summary className="cursor-pointer text-marigold-700">Show them on screen</summary>
+                <div className="mt-2 max-h-64 overflow-auto rounded-xl border border-marigold-300 bg-white/80">
                   <table className="w-full text-xs">
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-ink-900/5">
                       {result.created.map((c) => (
                         <tr key={c.email}>
                           <td className="px-3 py-1.5">{c.name}</td>
-                          <td className="px-3 py-1.5 text-slate-600">{c.email}</td>
+                          <td className="px-3 py-1.5 text-ink-600">{c.email}</td>
                           <td className="select-all px-3 py-1.5 font-mono">{c.temporaryPassword}</td>
                         </tr>
                       ))}
@@ -270,11 +270,11 @@ export default function ImportWizard({
             <div className="mt-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium">Skipped rows</span>
-                <a href={csvDataUrl(skippedCsv)} download={`${kind}-skipped.csv`} className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
+                <a href={csvDataUrl(skippedCsv)} download={`${kind}-skipped.csv`} className="rounded-xl border border-ink-200 px-3 py-1.5 hover:bg-white/70">
                   Download skipped rows (CSV)
                 </a>
               </div>
-              <ul className="mt-2 max-h-64 space-y-1 overflow-auto text-xs text-red-700">
+              <ul className="mt-2 max-h-64 space-y-1 overflow-auto text-xs text-danger-600">
                 {result.skipped.map((s) => (
                   <li key={s.line}>
                     Line {s.line}, {s.name || s.email || "blank row"}: {s.errors.join("; ")}
@@ -284,7 +284,7 @@ export default function ImportWizard({
             </div>
           )}
 
-          <button onClick={reset} className="mt-6 rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">
+          <button onClick={reset} className="mt-6 rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">
             Import another file
           </button>
         </Card>

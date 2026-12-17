@@ -23,8 +23,8 @@ export default async function ExamsPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">Exams</h1>
-        <Link href="/staff/exams/new" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+        <h1 className="font-display text-3xl text-ink-950 font-semibold">Exams</h1>
+        <Link href="/staff/exams/new" className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800">
           New exam
         </Link>
       </div>
@@ -34,9 +34,9 @@ export default async function ExamsPage({
           name="q"
           defaultValue={q}
           placeholder="Search title"
-          className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          className="w-64 rounded-xl border border-ink-200 px-3 py-2 text-sm outline-none focus:border-aqua-400 focus:ring-4 focus:ring-aqua-300/30"
         />
-        <select name="status" defaultValue={status ?? ""} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <select name="status" defaultValue={status ?? ""} className="rounded-xl border border-ink-200 px-3 py-2 text-sm">
           <option value="">All statuses</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -44,13 +44,13 @@ export default async function ExamsPage({
             </option>
           ))}
         </select>
-        <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Filter</button>
+        <button className="rounded-xl border border-ink-200 px-4 py-2 text-sm hover:bg-white/70">Filter</button>
       </form>
 
       <Table head={["Title", "Status", "Questions", "Duration", "Window", "Attempts"]}>
         {list.items.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-6 text-slate-500">
+            <td colSpan={6} className="px-4 py-6 text-ink-500">
               No exams found.
             </td>
           </tr>
@@ -67,7 +67,7 @@ export default async function ExamsPage({
             </td>
             <td className="px-4 py-3">{e.questionCount}</td>
             <td className="px-4 py-3">{e.durationMinutes} min</td>
-            <td className="px-4 py-3 text-xs text-slate-600">
+            <td className="px-4 py-3 text-xs text-ink-600">
               {e.startsAt || e.endsAt ? `${fmtDateTime(e.startsAt)} to ${fmtDateTime(e.endsAt)}` : "Always open"}
             </td>
             <td className="px-4 py-3">{e.attempts}</td>
