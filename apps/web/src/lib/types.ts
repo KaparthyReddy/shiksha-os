@@ -535,3 +535,52 @@ export interface ReportCardData {
   subjects: { subject: string; score: number; maxScore: number }[];
   attendance: { present: number; late: number; absent: number; excused: number; percentage: number | null };
 }
+
+export interface Funnel {
+  total: number;
+  byStatus: Record<string, number>;
+  bySource: { source: string; count: number }[];
+  followUpsDue: number;
+  conversion: number | null;
+}
+export interface LeadRow {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  status: string;
+  source: string;
+  courseName: string | null;
+  entranceScore: number | null;
+  nextFollowUpOn: string | null;
+  admissionNo: string | null;
+  createdAt: string;
+  followUpDue: boolean;
+}
+export interface LeadDetail {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  guardianName: string | null;
+  courseId: string | null;
+  courseName: string | null;
+  message: string | null;
+  source: string;
+  status: string;
+  entranceScore: number | null;
+  nextFollowUpOn: string | null;
+  admissionNo: string | null;
+  studentId: string | null;
+  createdAt: string;
+  notes: { id: string; body: string; authorName: string | null; createdAt: string }[];
+}
+export interface MeritRow {
+  id: string;
+  name: string;
+  phone: string;
+  status: string;
+  score: number;
+  courseName: string | null;
+  rank: number;
+}

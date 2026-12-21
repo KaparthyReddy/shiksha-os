@@ -32,6 +32,7 @@ import { libraryRoutes } from "./modules/library/routes";
 import { placementRoutes } from "./modules/placements/routes";
 import { analyticsRoutes } from "./modules/analytics/routes";
 import { aiRoutes } from "./modules/ai/routes";
+import { admissionRoutes } from "./modules/admissions/routes";
 
 export async function buildApp() {
   const app = Fastify({
@@ -103,6 +104,7 @@ export async function buildApp() {
   await app.register(placementRoutes);
   await app.register(analyticsRoutes);
   await app.register(aiRoutes);
+  await app.register(admissionRoutes);
 
   return app;
 }

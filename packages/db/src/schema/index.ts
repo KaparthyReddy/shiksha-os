@@ -18,3 +18,4 @@ export * from "./learning";
 export * from "./comms";
 export * from "./library";
 export * from "./placements";
+export * from "./admissions";

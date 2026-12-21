@@ -71,6 +71,13 @@
       "when": 1796701075267,
       "tag": "0009_flimsy_susan_delgado",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797838205550,
+      "tag": "0010_curved_gambit",
+      "breakpoints": true
     }
   ]
 }

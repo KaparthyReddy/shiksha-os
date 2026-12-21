@@ -62,7 +62,7 @@ export async function middleware(req: NextRequest) {
     return apply(NextResponse.next());
   }
 
-  if (pathname === "/forgot-password" || pathname === "/reset-password") return apply(NextResponse.next());
+  if (pathname === "/forgot-password" || pathname === "/reset-password" || pathname.startsWith("/apply/")) return apply(NextResponse.next());
 
   if (!loggedIn) {
     if (pathname.startsWith("/api/")) {

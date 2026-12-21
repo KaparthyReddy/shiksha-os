@@ -3,6 +3,7 @@ import type { NavItem } from "@/components/Shell";
 export const ADMIN_NAV: NavItem[] = [
   { label: "Dashboard", href: "/admin" },
   { label: "Students", href: "/admin/students" },
+  { label: "Admissions", href: "/admin/admissions" },
   { label: "Faculty", href: "/admin/faculty" },
   { label: "Batches", href: "/admin/batches" },
   { label: "Import", href: "/admin/import" },

@@ -28,7 +28,7 @@
 /* "inline" keeps these from becoming global variables, so the rest of the app keeps its current fonts. */
 @theme inline {
   --font-ui: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-display-face), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility pearl-page {
