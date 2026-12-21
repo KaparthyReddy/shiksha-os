@@ -23,7 +23,7 @@ rq() { # token method path [body...]
 pubpost() { curl -s -o /tmp/pub.body -w "%{http_code}" -X POST "$API/public/enquiries" -H 'content-type: application/json' --data-binary "$1"; }
 
 AT=$(login demo-academy admin@demo.test); TT=$(login demo-academy teacher@demo.test)
-OTHER=$(login other-academy admin@other.test)
+S1=$(login demo-academy student1@demo.test); OTHER=$(login other-academy admin@other.test)
 PH="9${S: -9}"; NAME="Adm Lead $S"; EM="adm$S@demo.test"; QN="${NAME// /+}"
 
 echo "--- the public form ---"
@@ -50,7 +50,7 @@ LID=$(echo "$L" | json 'd.items[0].id')
 check "the repeat enquiry did not create a second one" "$(rq "$AT" GET "/leads?q=$PH" | json 'd.total')" 1
 check "the bot's enquiry was dropped" "$(rq "$AT" GET "/leads?q=Bot+$S" | json 'd.total')" 0
 check "one acknowledgement email was queued" "$(sql "select count(*) from email_outbox where to_email='$EM' and subject like '%received your enquiry%'")" 1
-check "a student can't read enquiries" "$(login demo-academy student1@demo.test | xargs -I{} bash -c 'curl -s '"$API"'/leads -H "authorization: Bearer {}"' | json 'd.error.code')" forbidden
+check "a student can't read enquiries" "$(rq "$S1" GET /leads | json 'd.error.code')" forbidden
 check "a teacher can't read them either" "$(rq "$TT" GET /leads | json 'd.error.code')" forbidden
 check "another institute can't see the enquiry" "$(rq "$OTHER" GET "/leads/$LID" | json 'd.error.code')" not_found
 check "...nor in its list" "$(rq "$OTHER" GET "/leads?q=$QN" | json 'd.total')" 0
@@ -73,8 +73,7 @@ check "the funnel counts enquiries" "$(echo "$FN" | json 'd.total>=1')" true
 check "...and overdue follow-ups" "$(echo "$FN" | json 'd.followUpsDue>=1')" true
 
 echo "--- merit list ---"
-CODE="AC$S"
-COURSE=$(rq "$AT" POST /courses "$(printf '{"name":"Adm Course %s","code":"%s"}' "$S" "$CODE")" | json 'd.id')
+COURSE=$(rq "$AT" POST /courses "$(printf '{"name":"Adm Course %s","code":"AC%s"}' "$S" "$S")" | json 'd.id')
 mklead() { rq "$AT" POST /leads "$(printf '{"name":"%s","phone":"%s","email":"%s","courseId":"%s","source":"walk-in"}' "$1" "$2" "$3" "$COURSE")"; }
 M1=$(mklead "Merit A $S" "9${S: -8}1" "ma$S@demo.test" | json 'd.id')
 M2=$(mklead "Merit B $S" "9${S: -8}2" "mb$S@demo.test" | json 'd.id')
@@ -125,4 +124,16 @@ curl -s -c "$JT" -X POST "$WEB/api/auth/login" -H 'content-type: application/jso
 check "the public form opens without signing in" "$(has "" /apply/demo-academy 'Send enquiry')" yes
 check "...and shows the institute's name" "$(has "" /apply/demo-academy 'Demo Academy')" yes
 check "an unknown institute's form is a 404" "$(code "$WEB/apply/no-such-institute")" 404
-check "the admissions page ren
+check "the admissions page renders for an admin" "$(has "$JA" /admin/admissions 'Add an enquiry')" yes
+check "...and lists the website enquiry" "$(has "$JA" "/admin/admissions?q=$QN" "$NAME")" yes
+check "the enquiry page offers admission" "$(has "$JA" "/admin/admissions/$LID" 'Admit this student')" yes
+check "...and shows its notes" "$(has "$JA" "/admin/admissions/$LID" 'Called the parent')" yes
+check "an unknown enquiry is a 404" "$(code -b "$JA" "$WEB/admin/admissions/00000000-0000-4000-8000-000000000000")" 404
+check "the merit page lists the remaining scored enquiry" "$(has "$JA" /admin/admissions/merit "Merit C $S")" yes
+check "the dashboard shows the follow-up tile" "$(has "$JA" /admin 'Enquiries to follow up')" yes
+check "teachers are kept out of admissions" "$(where -b "$JT" "$WEB/admin/admissions")" /teacher
+check "signed-out visitors are kept out of the admin page" "$(where "$WEB/admin/admissions")" /login
+rm -f "$JA" "$JT"
+
+check "audit chain is intact" "$(rq "$AT" GET /audit/verify | json 'd.ok')" true
+echo; echo "$pass passed, $fail failed"; [ "$fail" -eq 0 ]
